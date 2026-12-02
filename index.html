@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">متجر على ذوقك - الصفحة الرئيسية</title>
+    <title id="pageTitle">متجر عَلَى ذَوْقِـكَ - الصفحة الرئيسية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -262,7 +262,7 @@
 
         function checkUserAuth() {
             let currentUser = JSON.parse(localStorage.getItem("currentUser"));
-            const authNavItem = id = document.getElementById("authNavItem");
+            const authNavItem = document.getElementById("authNavItem");
 
             if (currentUser) {
                 authNavItem.innerHTML = `
@@ -280,7 +280,6 @@
             location.reload();
         }
 
-        // تحديث عداد السلة في النافذة
         function updateCartCount() {
             let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
             document.getElementById("cartCount").textContent = cart.length;
@@ -313,7 +312,6 @@
             document.getElementById("submitReviewBtn").textContent = "Add Review";
         }
 
-        // دوال نظام الريفيوهات التفاعلي
         function submitReview() {
             let name = document.getElementById("reviewerName").value.trim();
             let text = document.getElementById("reviewText").value.trim();
