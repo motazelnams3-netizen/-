@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">الرئيسية - متجر على ذوقك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --nav-bg: #111111;
+            --nav-text: #ffffff;
+            --accent-color: #111111;
+            --accent-hover: #333333;
+            --box-bg: #f8f8f8;
+            --border-color: #e0e0e0;
+            --badge-bg: #ffffff;
+            --badge-text: #111111;
+        }
+
+        body.dark-mode {
+            --bg-color: #0d0d0d;
+            --text-color: #f5f5f5;
+            --nav-bg: #000000;
+            --nav-text: #ffffff;
+            --accent-color: #e60000;
+            --accent-hover: #b30000;
+            --box-bg: #1a1a1a;
+            --border-color: #333333;
+            --badge-bg: #e60000;
+            --badge-text: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+        body:not(.dark-mode) nav .logo {
+            color: #ffffff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) nav ul li a:hover {
+            color: #cccccc;
+        }
+        .cart-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .theme-btn, .lang-btn, .auth-btn {
+            background: transparent;
+            border: 1px solid var(--nav-text);
+            color: var(--nav-text);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .theme-btn:hover, .lang-btn:hover, .auth-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .user-greeting {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) .user-greeting {
+            color: #ffffff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--box-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .cta-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .about-section {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .about-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+        .about-section p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #888;
+        }
+
+        .reviews-section {
+            padding: 60px 20px;
+            background-color: var(--box-bg);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        .reviews-section h2 {
+            font-size: 30px;
+            margin-bottom: 40px;
+        }
+        .reviews-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .review-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            width: 260px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: right;
+        }
+        body[dir="ltr"] .review-card {
+            text-align: left;
+        }
+        body.dark-mode .review-card {
+            background: #151515;
+        }
+        .review-card h4 {
+            margin: 0 0 5px;
+            font-size: 17px;
+        }
+        .stars {
+            color: #ff9900;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .review-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* نافذة تسجيل الدخول الإجبارية */
+        .auth-modal {
+            display: flex;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .auth-content {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        .auth-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--border-color);
+            background: var(--box-bg);
+            color: var(--text-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+        .password-container input {
+            width: 100%;
+            padding-left: 40px;
+        }
+        body[dir="rtl"] .password-container input {
+            padding-left: 10px;
+            padding-right: 40px;
+        }
+        .eye-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+        }
+        body[dir="rtl"] .eye-icon {
+            left: unset;
+            right: 12px;
+        }
+        .auth-submit-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .auth-submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+        .toggle-auth-mode {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" id="logoText">عَلَى ذَوْقِـكَ</div>
+        <ul>
+            <li><a href="index.html" id="navHome" style="text-decoration: underline;">الرئيسية</a></li>
+            <li><a href="products.html" id="navProducts">المنتجات</a></li>
+            <li><a href="cart.html" id="navCartLink"><span id="navCart">سلة المشتريات</span> <span class="cart-badge" id="cartCount">0</span></a></li>
+            <li id="authNavItem"></li>
+            <li><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button></li>
+            <li><button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙</button></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1 id="heroTitle">مرحباً بك في متجر على ذوقك</h1>
+        <p id="heroDesc">اكتشف أحدث تشكيلة ملابس عصرية بجودة عالية وأسعار تنافسية مع عروض لفترة محدودة.</p>
+        <a href="products.html" class="cta-btn" id="ctaBtn">تسوق الآن</a>
+    </div>
+
+    <div class="about-section">
+        <h2 id="aboutTitle">من نحن</h2>
+        <p id="aboutDesc">نحن في متجر على ذوقك نؤمن بأن الموضة لغة تعبر عن شخصيتك. نسعى دائماً لتوفير أفضل وأحدث صيحات الملابس العصرية بجودة فائقة وأسعار تنافسية تلبي تطلعاتك وتمنحك الإطلالة التي تستحقها في كل المناسبات.</p>
+    </div>
+
+    <div class="reviews-section">
+        <h2 id="reviewsHeading">آراء العملاء</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <h4 id="r1Name">أحمد محمد</h4>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p id="r1Text">"الخامات ممتازة جداً والمقاسات مظبوطة بالمللي. التوصيل كان سريع والتعامل راقي. شكراً متجر على ذوقك!"</p>
+            </div>
+
+            <div class="review-card">
+                <h4 id="r2Name">محمود إبراهيم</h4>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p id="r2Text">"اشتريت الجاكت الشتوي والكوتشي، الجودة تفوق الخيال وفعلاً الأسعار بعد الخصم ممتازة جداً."</p>
+            </div>
+
+            <div class="review-card">
+                <h4 id="r3Name">سارة علي</h4>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p id="r3Text">"أفضل متجر تسوقت منه أونلاين. الموقع سهل جداً وسلة المشتريات والفلترة شغالين بسلاسة."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول الإجبارية -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-content">
+            <h2 id="authModalTitle" style="margin-top: 0;">تسجيل الدخول مطلوب</h2>
+            <p id="authSubText" style="font-size: 13px; color: #888; margin-bottom: 15px;">يجب تسجيل الدخول أو إنشاء حساب للوصول للمتجر</p>
+            <input type="text" id="authName" placeholder="الاسم" style="display: none;">
+            <input type="email" id="authEmail" placeholder="البريد الإلكتروني">
+            <div class="password-container">
+                <input type="password" id="authPassword" placeholder="كلمة المرور">
+                <span class="eye-icon" id="eyeIcon" onclick="togglePasswordVisibility()">👁️</span>
+            </div>
+            <button class="auth-submit-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
+            <div class="toggle-auth-mode" id="authToggleText" onclick="toggleAuthMode()">ليس لديك حساب؟ إنشاء حساب جديد</div>
+        </div>
+    </div>
+
+    <script>
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        let currentLang = localStorage.getItem("siteLang") || "ar";
+        let isSignUpMode = false;
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const themeBtn = document.getElementById("themeToggle");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeBtn.textContent = "☀️";
+            } else {
+                document.body.classList.remove("dark-mode");
+                themeBtn.textContent = "🌙";
+            }
+        }
+        applyTheme();
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+            document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            document.getElementById("cartCount").textContent = cart.length;
+        }
+        updateCartCount();
+
+        function checkUserAuth() {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const authModal = document.getElementById("authModal");
+            const authNavItem = document.getElementById("authNavItem");
+
+            if (currentUser) {
+                authModal.style.display = "none";
+                authNavItem.innerHTML = `
+                    <span class="user-greeting">${currentLang === 'ar' ? 'مرحباً، ' : 'Hi, '}${currentUser.name}</span>
+                    <button class="auth-btn" onclick="logout()" style="margin-right: 8px;">${currentLang === 'ar' ? 'خروج' : 'Logout'}</button>
+                `;
+            } else {
+                authModal.style.display = "flex";
+                authNavItem.innerHTML = '';
+            }
+        }
+        checkUserAuth();
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("authPassword");
+            const eyeIcon = document.getElementById("eyeIcon");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.textContent = "👁️";
+            }
+        }
+
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            const title = document.getElementById("authModalTitle");
+            const subText = document.getElementById("authSubText");
+            const nameInput = document.getElementById("authName");
+            const submitBtn = document.getElementById("authSubmitBtn");
+            const toggleText = document.getElementById("authToggleText");
+
+            if (isSignUpMode) {
+                title.textContent = currentLang === 'ar' ? "إنشاء حساب جديد" : "Sign Up";
+                subText.textContent = currentLang === 'ar' ? "سجل بياناتك لتبدأ التسوق معنا" : "Register your details to start shopping";
+                nameInput.style.display = "block";
+                submitBtn.textContent = currentLang === 'ar' ? "تسجيل" : "Register";
+                toggleText.textContent = currentLang === 'ar' ? "لديك حساب بالفعل؟ تسجيل الدخول" : "Already have an account? Login";
+            } else {
+                title.textContent = currentLang === 'ar' ? "تسجيل الدخول مطلوب" : "Login Required";
+                subText.textContent = currentLang === 'ar' ? "يجب تسجيل الدخول أو إنشاء حساب للوصول للمتجر" : "You must log in or sign up to access the store";
+                nameInput.style.display = "none";
+                submitBtn.textContent = currentLang === 'ar' ? "دخول" : "Login";
+                toggleText.textContent = currentLang === 'ar' ? "ليس لديك حساب؟ إنشاء حساب جديد" : "Don't have an account? Sign Up";
+            }
+        }
+
+        function handleAuthSubmit() {
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPassword").value;
+            const name = document.getElementById("authName").value;
+
+            if (!email || !password || (isSignUpMode && !name)) {
+                alert(currentLang === 'ar' ? "الرجاء ملء جميع الحقول!" : "Please fill in all fields!");
+                return;
+            }
+
+            if (isSignUpMode) {
+                let userData = { name, email, password };
+                localStorage.setItem("currentUser", JSON.stringify(userData));
+                alert(currentLang === 'ar' ? "تم إنشاء الحساب وتسجيل الدخول بنجاح!" : "Account created successfully!");
+            } else {
+                let userData = { name: email.split('@')[0], email, password };
+                localStorage.setItem("currentUser", JSON.stringify(userData));
+                alert(currentLang === 'ar' ? "تم تسجيل الدخول بنجاح!" : "Logged in successfully!");
+            }
+
+            checkUserAuth();
+        }
+
+        function logout() {
+            localStorage.removeItem("currentUser");
+            checkUserAuth();
+        }
+
+        function toggleLanguage() {
+            if (currentLang === "ar") {
+                localStorage.setItem("siteLang", "en");
+            } else {
+                localStorage.setItem("siteLang", "ar");
+            }
+            location.reload();
+        }
+
+        if (currentLang === "en") {
+            const mainHtml = document.getElementById("mainHtml");
+            mainHtml.dir = "ltr";
+            mainHtml.lang = "en";
+            document.body.dir = "ltr";
+
+            document.getElementById("pageTitle").textContent = "Home - Ala Zowak Store";
+            document.getElementById("logoText").textContent = "Ala Zowak";
+            document.getElementById("navHome").textContent = "Home";
+            document.getElementById("navProducts").textContent = "Products";
+            document.getElementById("navCart").textContent = "Cart";
+            document.getElementById("langToggle").textContent = "AR";
+            
+            document.getElementById("heroTitle").textContent = "Welcome to Ala Zowak Store";
+            document.getElementById("heroDesc").textContent = "Discover the latest modern fashion collection with high quality and competitive prices.";
+            document.getElementById("ctaBtn").textContent = "Shop Now";
+
+            document.getElementById("aboutTitle").textContent = "About Us";
+            document.getElementById("aboutDesc").textContent = "At Ala Zowak Store, we believe that fashion is a language expressing your personality. We always strive to provide the best and latest modern clothing trends with superior quality and competitive prices that give you the look you deserve.";
+
+            document.getElementById("reviewsHeading").textContent = "Reviews";
+            document.getElementById("r1Name").textContent = "Ahmed Mohamed";
+            document.getElementById("r1Text").textContent = "\"The materials are excellent and sizes are perfect. Delivery was fast and service is great. Thank you Ala Zowak Store!\"";
+
+            document.getElementById("r2Name").textContent = "Mahmoud Ibrahim";
+            document.getElementById("r2Text").textContent = "\"I bought the winter jacket and sneakers, the quality exceeds expectations and the discounted prices are amazing.\"";
+
+            document.getElementById("r3Name").textContent = "Sara Ali";
+            document.getElementById("r3Text").textContent = "\"Best online store I've shopped from. The website is super smooth and filtering works perfectly.\"";
+
+            if (!JSON.parse(localStorage.getItem("currentUser"))) {
+                document.getElementById("authModalTitle").textContent = "Login Required";
+                document.getElementById("authSubText").textContent = "You must log in or sign up to access the store";
+            }
+            document.getElementById("authEmail").placeholder = "Email";
+            document.getElementById("authPassword").placeholder = "Password";
+            document.getElementById("authSubmitBtn").textContent = "Login";
+            document.getElementById("authToggleText").textContent = "Don't have an account? Sign Up";
+            checkUserAuth();
+        }
+    </script>
+
+</body>
+</html>

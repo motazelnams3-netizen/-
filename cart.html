@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">سلة المشتريات - متجر على ذوقك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --nav-bg: #111111;
+            --nav-text: #ffffff;
+            --accent-color: #111111;
+            --accent-hover: #333333;
+            --box-bg: #f8f8f8;
+            --border-color: #e0e0e0;
+            --badge-bg: #ffffff;
+            --badge-text: #111111;
+        }
+
+        body.dark-mode {
+            --bg-color: #0d0d0d;
+            --text-color: #f5f5f5;
+            --nav-bg: #000000;
+            --nav-text: #ffffff;
+            --accent-color: #e60000;
+            --accent-hover: #b30000;
+            --box-bg: #1a1a1a;
+            --border-color: #333333;
+            --badge-bg: #e60000;
+            --badge-text: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        nav {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) nav .logo {
+            color: #ffffff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        .cart-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .theme-btn, .lang-btn, .auth-btn {
+            background: transparent;
+            border: 1px solid var(--nav-text);
+            color: var(--nav-text);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .theme-btn:hover, .lang-btn:hover, .auth-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .user-greeting {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) .user-greeting {
+            color: #ffffff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 25px;
+            background: var(--box-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            gap: 15px;
+        }
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-info h3 {
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
+        .item-info p {
+            margin: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        .remove-btn, .cancel-order-btn {
+            background-color: transparent;
+            color: #e60000;
+            border: 1px solid #e60000;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+        .remove-btn:hover, .cancel-order-btn:hover {
+            background-color: #e60000;
+            color: #ffffff;
+        }
+        .summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--accent-color);
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        .total-price {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .total-price span.highlight {
+            color: var(--accent-color);
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .checkout-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+        .checkout-btn:hover {
+            background-color: var(--accent-hover);
+        }
+        .clear-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--text-color);
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+        .clear-btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+        .empty-msg {
+            text-align: center;
+            color: #888888;
+            font-size: 18px;
+            padding: 40px 0;
+        }
+        .orders-history-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+        .order-card-history {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" id="logoText">عَلَى ذَوْقِـكَ</div>
+        <ul>
+            <li><a href="index.html" id="navHome">الرئيسية</a></li>
+            <li><a href="products.html" id="navProducts">المنتجات</a></li>
+            <li><a href="cart.html" style="text-decoration: underline;"><span id="navCart">سلة المشتريات</span> <span class="cart-badge" id="cartCount">0</span></a></li>
+            <li id="authNavItem"></li>
+            <li><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button></li>
+            <li><button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 id="cartHeading">سلة المشتريات</h1>
+        
+        <div id="cartItemsContainer"></div>
+
+        <div class="summary" id="cartSummary" style="display: none;">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label id="cityLabel">المدينة / المحافظة:</label>
+                    <input type="text" id="orderCity" placeholder="مثال: القاهرة">
+                </div>
+                <div class="form-group">
+                    <label id="streetLabel">اسم الشارع:</label>
+                    <input type="text" id="orderStreet" placeholder="مثال: شارع الهرم">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label id="buildingLabel">رقم العقار / الشقة:</label>
+                    <input type="text" id="orderBuilding" placeholder="مثال: عمارة 14، شقة 5">
+                </div>
+                <div class="form-group">
+                    <label id="timeLabel">الساعة المناسبة للاستلام:</label>
+                    <!-- أضفنا هنا step="60" لإخفاء الثواني وعرض الساعات والدقائق فقط -->
+                    <input type="time" id="orderTime" step="60">
+                </div>
+            </div>
+
+            <div class="total-price">
+                <span id="totalLabel">الإجمالي الكلي: </span>
+                <span id="totalAmount" class="highlight">0</span> 
+                <span id="currencyLabel" class="highlight">جنيه</span>
+            </div>
+            
+            <div class="actions">
+                <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">إتمام الطلب</button>
+                <button class="clear-btn" id="clearBtn" onclick="clearCart()">تفريغ السلة</button>
+            </div>
+        </div>
+
+        <div class="orders-history-section">
+            <h3 id="historyHeading" style="margin-bottom: 15px; font-size: 18px;">سجل طلباتك السابقة</h3>
+            <div id="userOrdersList">
+                <p style="color: #888; font-size: 14px;" id="noOrdersText">لا توجد طلبات سابقة مسجلة لحسابك.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        let currentLang = localStorage.getItem("siteLang") || "ar";
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const themeBtn = document.getElementById("themeToggle");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeBtn.textContent = "☀️";
+            } else {
+                document.body.classList.remove("dark-mode");
+                themeBtn.textContent = "🌙";
+            }
+        }
+        applyTheme();
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+            document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
+        }
+
+        function toggleLanguage() {
+            if (currentLang === "ar") {
+                localStorage.setItem("siteLang", "en");
+            } else {
+                localStorage.setItem("siteLang", "ar");
+            }
+            location.reload();
+        }
+
+        function checkUserAuth() {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const authNavItem = document.getElementById("authNavItem");
+
+            if (currentUser) {
+                authNavItem.innerHTML = `
+                    <span class="user-greeting">${currentLang === 'ar' ? 'مرحباً، ' : 'Hi, '}${currentUser.name}</span>
+                    <button class="auth-btn" onclick="logout()" style="margin-right: 8px;">${currentLang === 'ar' ? 'خروج' : 'Logout'}</button>
+                `;
+                renderUserOrders();
+            } else {
+                authNavItem.innerHTML = `<button class="auth-btn" onclick="location.href='products.html'">${currentLang === 'ar' ? 'تسجيل الدخول' : 'Login'}</button>`;
+            }
+        }
+        checkUserAuth();
+
+        function logout() {
+            localStorage.removeItem("currentUser");
+            location.reload();
+        }
+
+        if (currentLang === "en") {
+            const mainHtml = document.getElementById("mainHtml");
+            mainHtml.dir = "ltr";
+            mainHtml.lang = "en";
+
+            document.getElementById("pageTitle").textContent = "Shopping Cart - Ala Zowak Store";
+            document.getElementById("logoText").textContent = "Ala Zowak";
+            document.getElementById("navHome").textContent = "Home";
+            document.getElementById("navProducts").textContent = "Products";
+            document.getElementById("navCart").textContent = "Cart";
+            document.getElementById("langToggle").textContent = "AR";
+            document.getElementById("cartHeading").textContent = "Your Shopping Cart";
+            
+            document.getElementById("cityLabel").textContent = "City / Governorate:";
+            document.getElementById("streetLabel").textContent = "Street Name:";
+            document.getElementById("buildingLabel").textContent = "Building / Apartment No:";
+            document.getElementById("timeLabel").textContent = "Preferred Delivery Time:";
+
+            document.getElementById("totalLabel").textContent = "Total Amount: ";
+            document.getElementById("currencyLabel").textContent = "EGP";
+            document.getElementById("checkoutBtn").textContent = "Checkout";
+            document.getElementById("clearBtn").textContent = "Clear Cart";
+            document.getElementById("historyHeading").textContent = "Your Order History";
+            document.getElementById("noOrdersText").textContent = "No previous orders found for your account.";
+        }
+
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            document.getElementById("cartCount").textContent = cart.length;
+
+            const container = document.getElementById("cartItemsContainer");
+            const summary = document.getElementById("cartSummary");
+            container.innerHTML = "";
+
+            if (cart.length === 0) {
+                summary.style.display = "none";
+                const emptyText = currentLang === "ar" ? "سلة المشتريات فارغة حالياً!" : "Your shopping cart is currently empty!";
+                container.innerHTML = `<div class="empty-msg">${emptyText}</div>`;
+                return;
+            }
+
+            summary.style.display = "block";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemName = currentLang === "ar" ? item.nameAr : item.nameEn;
+                const currency = currentLang === "ar" ? "جنيه" : "EGP";
+                const removeText = currentLang === "ar" ? "حذف" : "Remove";
+
+                const itemHTML = `
+                    <div class="cart-item">
+                        <img src="${item.img}" alt="${itemName}">
+                        <div class="item-info">
+                            <h3>${itemName}</h3>
+                            <p>${item.price} ${currency}</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})">${removeText}</button>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+
+            document.getElementById("totalAmount").textContent = total;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("shoppingCart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem("shoppingCart");
+            renderCart();
+        }
+
+        function checkout() {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if(!currentUser) {
+                alert(currentLang === 'ar' ? "يرجى تسجيل الدخول أولاً!" : "Please log in first!");
+                return;
+            }
+
+            const city = document.getElementById("orderCity").value.trim();
+            const street = document.getElementById("orderStreet").value.trim();
+            const building = document.getElementById("orderBuilding").value.trim();
+            const time = document.getElementById("orderTime").value;
+
+            if(!city || !street || !building || !time) {
+                alert(currentLang === 'ar' ? "يرجى استكمال جميع بيانات العنوان ووقت الاستلام!" : "Please fill in all address and delivery time fields!");
+                return;
+            }
+
+            let fullAddress = `${city} - ${street} - ${building}`;
+            let randomOrderNum = "ZOWAK-" + Math.floor(1000 + Math.random() * 9000);
+            
+            let allOrders = JSON.parse(localStorage.getItem("allUserOrders")) || {};
+            if(!allOrders[currentUser.email]) {
+                allOrders[currentUser.email] = [];
+            }
+
+            allOrders[currentUser.email].push({
+                orderId: randomOrderNum,
+                date: new Date().toLocaleDateString(),
+                address: fullAddress,
+                time: time,
+                status: currentLang === 'ar' ? "📦 قيد التجهيز" : "📦 Processing"
+            });
+            localStorage.setItem("allUserOrders", JSON.stringify(allOrders));
+
+            alert((currentLang === 'ar' ? "تم إرسال طلبك بنجاح! رقم الطلب: " : "Order placed successfully! Order ID: ") + randomOrderNum);
+            clearCart();
+            renderUserOrders();
+        }
+
+        function cancelOrder(orderId) {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if(!currentUser) return;
+
+            let allOrders = JSON.parse(localStorage.getItem("allUserOrders")) || {};
+            if(allOrders[currentUser.email]) {
+                allOrders[currentUser.email] = allOrders[currentUser.email].filter(o => o.orderId !== orderId);
+                localStorage.setItem("allUserOrders", JSON.stringify(allOrders));
+                renderUserOrders();
+                alert(currentLang === 'ar' ? "تم إلغاء الطلب بنجاح." : "Order cancelled successfully.");
+            }
+        }
+
+        function renderUserOrders() {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            if(!currentUser) return;
+
+            let allOrders = JSON.parse(localStorage.getItem("allUserOrders")) || {};
+            let userOrders = allOrders[currentUser.email] || [];
+            let container = document.getElementById("userOrdersList");
+            container.innerHTML = "";
+
+            if(userOrders.length === 0) {
+                container.innerHTML = `<p style="color: #888; font-size: 14px;">${currentLang === 'ar' ? 'لا توجد طلبات سابقة مسجلة لحسابك.' : 'No previous orders found.'}</p>`;
+                return;
+            }
+
+            userOrders.forEach(ord => {
+                container.innerHTML += `
+                    <div class="order-card-history">
+                        <div>
+                            <strong>${ord.orderId}</strong> (${ord.date})<br>
+                            <span style="font-size:12px; color:#888;">العنوان: ${ord.address} | الساعة: ${ord.time}</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--accent-color); font-weight: bold; margin-left: 10px;">${ord.status}</span>
+                            <button class="cancel-order-btn" onclick="cancelOrder('${ord.orderId}')">${currentLang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        renderCart();
+    </script>
+</body>
+</html><div class="form-group">
+    <label id="timeLabel">الساعة المناسبة للاستلام:</label>
+    <input type="time" id="orderTime" step="60">
+</div>

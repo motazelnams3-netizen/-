@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">المنتجات - متجر على ذوقك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --nav-bg: #111111;
+            --nav-text: #ffffff;
+            --accent-color: #111111;
+            --accent-hover: #333333;
+            --card-bg: #f8f8f8;
+            --card-border: #e0e0e0;
+            --btn-text: #ffffff;
+            --badge-bg: #ffffff;
+            --badge-text: #111111;
+            --sale-bg: #111111;
+        }
+
+        body.dark-mode {
+            --bg-color: #0d0d0d;
+            --text-color: #f5f5f5;
+            --nav-bg: #000000;
+            --nav-text: #ffffff;
+            --accent-color: #e60000;
+            --accent-hover: #b30000;
+            --card-bg: #1a1a1a;
+            --card-border: #333333;
+            --badge-bg: #e60000;
+            --badge-text: #ffffff;
+            --sale-bg: #e60000;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        nav {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) nav .logo {
+            color: #ffffff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        .cart-badge, .wishlist-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+        .theme-btn, .lang-btn, .auth-btn {
+            background: transparent;
+            border: 1px solid var(--nav-text);
+            color: var(--nav-text);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        .theme-btn:hover, .lang-btn:hover, .auth-btn:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        .user-greeting {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        body:not(.dark-mode) .user-greeting {
+            color: #ffffff;
+        }
+
+        .flash-sale-banner {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            padding: 40px;
+            text-align: center;
+        }
+        .filters {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+            padding: 8px 18px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+        }
+        .products-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 20px;
+            width: 210px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .sale-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--sale-bg);
+            color: #ffffff;
+            padding: 4px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* زر المفضلة واللون حسب الوضع (Dark/Light) */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            color: #ff0000; /* الوضع الفاتح: أحمر */
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+        body.dark-mode .wishlist-btn {
+            background: rgba(0, 0, 0, 0.6);
+            color: #000000; /* الوضع الداكن: أسود */
+        }
+        .wishlist-btn.active {
+            background: #ffffff;
+            color: #e60000 !important;
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .card h3 {
+            margin: 15px 0 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .price-box {
+            margin: 10px 0 15px;
+        }
+        .old-price {
+            color: #888888;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+        .new-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .card button {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .card button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+        .modal-content img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .option-group {
+            margin: 15px 0;
+        }
+        .option-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .options-list {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .option-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--accent-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Cairo', sans-serif;
+        }
+        .option-btn.selected {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .modal-add-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .modal-add-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 12px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        .auth-modal {
+            display: flex;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .auth-content {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            position: relative;
+        }
+        .auth-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+        .password-container input {
+            width: 100%;
+            padding-left: 40px;
+        }
+        body[dir="rtl"] .password-container input {
+            padding-left: 10px;
+            padding-right: 40px;
+        }
+        .eye-icon {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+        }
+        body[dir="rtl"] .eye-icon {
+            left: unset;
+            right: 12px;
+        }
+        .auth-submit-btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .auth-submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+        .toggle-auth-mode {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flash-sale-banner" id="flashBanner">
+        <span>⚡ خصومات الفلاش الكبرى لفترة محدودة!</span>
+        <div class="timer-box" id="countdownTimer">12:45:30</div>
+    </div>
+
+    <nav>
+        <div class="logo" id="logoText">عَلَى ذَوْقِـكَ</div>
+        <ul>
+            <li><a href="index.html" id="navHome">الرئيسية</a></li>
+            <li><a href="products.html" id="navProducts" style="text-decoration: underline;">المنتجات</a></li>
+            <li><a href="cart.html" id="navCartLink"><span id="navCart">السلة</span> <span class="cart-badge" id="cartCount">0</span></a></li>
+            <li><a onclick="toggleWishlistModal()" id="navWishlist">المفضلة <span class="wishlist-badge" id="wishlistCount">0</span></a></li>
+            <li id="authNavItem"></li>
+            <li><button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button></li>
+            <li><button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 id="pageHeading">منتجاتنا المميزة</h1>
+        <p id="pageSubHeading">اضغط على أي منتج لاختيار المقاس واللون المناسبين</p>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)" id="fAll">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('tshirt', this)" id="fTshirt">تيشيرتات</button>
+            <button class="filter-btn" onclick="filterProducts('shirt', this)" id="fShirt">قمصان</button>
+            <button class="filter-btn" onclick="filterProducts('pants', this)" id="fPants">بناطيل</button>
+            <button class="filter-btn" onclick="filterProducts('shorts', this)" id="fShorts">شورتات</button>
+            <button class="filter-btn" onclick="filterProducts('hoodie', this)" id="fHoodie">هوديز</button>
+            <button class="filter-btn" onclick="filterProducts('jacket', this)" id="fJacket">جواكت</button>
+            <button class="filter-btn" onclick="filterProducts('shoes', this)" id="fShoes">أحذية</button>
+        </div>
+
+        <div class="products-grid">
+            <div class="card" data-category="tshirt" data-id="1">
+                <button class="wishlist-btn" onclick="toggleWishlist(1, 'تيشيرت', 'T-Shirt', 600, 'images/tshirt.jpg', this)">❤</button>
+                <img src="images/tshirt.jpg" alt="تيشيرت" onclick="openModal('تيشيرت', 'T-Shirt', 600, 'images/tshirt.jpg', 'قطن مصري 100% مريح وعصري لجميع الأوقات.', '100% Egyptian cotton, comfortable and modern.', 'clothing')">
+                <h3 id="p1Title" onclick="openModal('تيشيرت', 'T-Shirt', 600, 'images/tshirt.jpg', 'قطن مصري 100% مريح وعصري لجميع الأوقات.', '100% Egyptian cotton, comfortable and modern.', 'clothing')">تيشيرت</h3>
+                <div class="price-box"><span class="new-price" id="p1New">600 جنيه</span></div>
+                <button class="cartBtn" onclick="openModal('تيشيرت', 'T-Shirt', 600, 'images/tshirt.jpg', 'قطن مصري 100% مريح وعصري لجميع الأوقات.', '100% Egyptian cotton, comfortable and modern.', 'clothing')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="shirt" data-id="2">
+                <button class="wishlist-btn" onclick="toggleWishlist(2, 'قميص كلاسيك', 'Classic Shirt', 1200, 'images/shirt.jpg', this)">❤</button>
+                <span class="sale-tag">خصم</span>
+                <img src="images/shirt.jpg" alt="قميص" onclick="openModal('قميص كلاسيك', 'Classic Shirt', 1200, 'images/shirt.jpg', 'قميص كلاسيك أنيق مناسب للعمل والمناسبات.', 'Elegant classic shirt suitable for work and occasions.', 'clothing')">
+                <h3 id="p5Title" onclick="openModal('قميص كلاسيك', 'Classic Shirt', 1200, 'images/shirt.jpg', 'قميص كلاسيك أنيق مناسب للعمل والمناسبات.', 'Elegant classic shirt suitable for work and occasions.', 'clothing')">قميص كلاسيك</h3>
+                <div class="price-box">
+                    <span class="old-price" id="p5Old">1500 جنيه</span>
+                    <span class="new-price" id="p5New">1200 جنيه</span>
+                </div>
+                <button class="cartBtn" onclick="openModal('قميص كلاسيك', 'Classic Shirt', 1200, 'images/shirt.jpg', 'قميص كلاسيك أنيق مناسب للعمل والمناسبات.', 'Elegant classic shirt suitable for work and occasions.', 'clothing')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="pants" data-id="3">
+                <button class="wishlist-btn" onclick="toggleWishlist(3, 'بنطلون جينز', 'Jeans Pants', 800, 'images/jeans.jpg', this)">❤</button>
+                <img src="images/jeans.jpg" alt="بنطلون" onclick="openModal('بنطلون جينز', 'Jeans Pants', 800, 'images/jeans.jpg', 'جينز عالي الجودة بقصة مريحة ومتينة.', 'High quality jeans with a comfortable and durable fit.', 'pants')">
+                <h3 id="p2Title" onclick="openModal('بنطلون جينز', 'Jeans Pants', 800, 'images/jeans.jpg', 'جينز عالي الجودة بقصة مريحة ومتينة.', 'High quality jeans with a comfortable and durable fit.', 'pants')">بنطلون جينز</h3>
+                <div class="price-box"><span class="new-price" id="p2New">800 جنيه</span></div>
+                <button class="cartBtn" onclick="openModal('بنطلون جينز', 'Jeans Pants', 800, 'images/jeans.jpg', 'جينز عالي الجودة بقصة مريحة ومتينة.', 'High quality jeans with a comfortable and durable fit.', 'pants')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="shorts" data-id="4">
+                <button class="wishlist-btn" onclick="toggleWishlist(4, 'شورت صيفي', 'Summer Shorts', 500, 'images/shorts.jpg', this)">❤</button>
+                <img src="images/shorts.jpg" alt="شورت" onclick="openModal('شورت صيفي', 'Summer Shorts', 500, 'images/shorts.jpg', 'شورت صيفي خفيف ومثالي لأيام الصيف.', 'Lightweight summer shorts ideal for warm days.', 'clothing')">
+                <h3 id="p6Title" onclick="openModal('شورت صيفي', 'Summer Shorts', 500, 'images/shorts.jpg', 'شورت صيفي خفيف ومثالي لأيام الصيف.', 'Lightweight summer shorts ideal for warm days.', 'clothing')">شورت صيفي</h3>
+                <div class="price-box"><span class="new-price" id="p6New">500 جنيه</span></div>
+                <button class="cartBtn" onclick="openModal('شورت صيفي', 'Summer Shorts', 500, 'images/shorts.jpg', 'شورت صيفي خفيف ومثالي لأيام الصيف.', 'Lightweight summer shorts ideal for warm days.', 'clothing')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="hoodie" data-id="5">
+                <button class="wishlist-btn" onclick="toggleWishlist(5, 'هودي شتوي', 'Winter Hoodie', 700, 'images/hoodie.jpg', this)">❤</button>
+                <img src="images/hoodie.jpg" alt="هودي" onclick="openModal('هودي شتوي', 'Winter Hoodie', 700, 'images/hoodie.jpg', 'هودي مبطن دافئ بتصميم شبابي عصري.', 'Warm fleece hoodie with a modern youthful design.', 'clothing')">
+                <h3 id="p3Title" onclick="openModal('هودي شتوي', 'Winter Hoodie', 700, 'images/hoodie.jpg', 'هودي مبطن دافئ بتصميم شبابي عصري.', 'Warm fleece hoodie with a modern youthful design.', 'clothing')">هودي شتوي</h3>
+                <div class="price-box"><span class="new-price" id="p3New">700 جنيه</span></div>
+                <button class="cartBtn" onclick="openModal('هودي شتوي', 'Winter Hoodie', 700, 'images/hoodie.jpg', 'هودي مبطن دافئ بتصميم شبابي عصري.', 'Warm fleece hoodie with a modern youthful design.', 'clothing')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="jacket" data-id="6">
+                <button class="wishlist-btn" onclick="toggleWishlist(6, 'جاكت شتوي', 'Winter Jacket', 2400, 'images/jacket.jpg', this)">❤</button>
+                <span class="sale-tag">خصم</span>
+                <img src="images/jacket.jpg" alt="جاكت" onclick="openModal('جاكت شتوي', 'Winter Jacket', 2400, 'images/jacket.jpg', 'جاكت شتوي مقاوم للبرودة والرياح بخامة فاخرة.', 'Cold and wind resistant winter jacket in luxury fabric.', 'clothing')">
+                <h3 id="p7Title" onclick="openModal('جاكت شتوي', 'Winter Jacket', 2400, 'images/jacket.jpg', 'جاكت شتوي مقاوم للبرودة والرياح بخامة فاخرة.', 'Cold and wind resistant winter jacket in luxury fabric.', 'clothing')">جاكت شتوي</h3>
+                <div class="price-box">
+                    <span class="old-price" id="p7Old">3000 جنيه</span>
+                    <span class="new-price" id="p7New">2400 جنيه</span>
+                </div>
+                <button class="cartBtn" onclick="openModal('جاكت شتوي', 'Winter Jacket', 2400, 'images/jacket.jpg', 'جاكت شتوي مقاوم للبرودة والرياح بخامة فاخرة.', 'Cold and wind resistant winter jacket in luxury fabric.', 'clothing')">اختر المقاس واللون</button>
+            </div>
+
+            <div class="card" data-category="shoes" data-id="7">
+                <button class="wishlist-btn" onclick="toggleWishlist(7, 'حذاء', 'Shoes', 1500, 'images/shoes.jpg', this)">❤</button>
+                <span class="sale-tag">خصم</span>
+                <img src="images/shoes.jpg" alt="حذاء" onclick="openModal('حذاء', 'Shoes', 1500, 'images/shoes.jpg', 'حذاء مريح للمشي والاستخدام اليومي بنعل طبي.', 'Comfortable shoes for walking and daily wear.', 'shoes')">
+                <h3 id="p4Title" onclick="openModal('حذاء', 'Shoes', 1500, 'images/shoes.jpg', 'حذاء مريح للمشي والاستخدام اليومي بنعل طبي.', 'Comfortable shoes for walking and daily wear.', 'shoes')">حذاء</h3>
+                <div class="price-box">
+                    <span class="old-price" id="p4Old">1800 جنيه</span>
+                    <span class="new-price" id="p4New">1500 جنيه</span>
+                </div>
+                <button class="cartBtn" onclick="openModal('حذاء', 'Shoes', 1500, 'images/shoes.jpg', 'حذاء مريح للمشي والاستخدام اليومي بنعل طبي.', 'Comfortable shoes for walking and daily wear.', 'shoes')">اختر المقاس واللون</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="" alt="Product">
+            <h2 id="modalTitle" style="margin: 10px 0 5px;"></h2>
+            <p id="modalDesc" style="color: #888; font-size: 14px; margin-bottom: 10px;"></p>
+            <div id="modalPrice" class="new-price" style="font-size: 20px; margin-bottom: 15px;"></div>
+
+            <div class="option-group">
+                <label id="sizeLabel">المقاس:</label>
+                <div class="options-list" id="sizeOptions"></div>
+            </div>
+
+            <div class="option-group" id="colorGroup">
+                <label id="colorLabel">اللون:</label>
+                <div class="options-list" id="colorOptions"></div>
+            </div>
+
+            <button class="modal-add-btn" id="modalAddBtn" onclick="confirmAddToCart()">أضف للسلة</button>
+        </div>
+    </div>
+
+    <div id="toast">تمت العملية بنجاح!</div>
+
+    <div id="authModal" class="auth-modal">
+        <div class="auth-content">
+            <h2 id="authModalTitle" style="margin-top: 0;">تسجيل الدخول مطلوب</h2>
+            <p id="authSubText" style="font-size: 13px; color: #888; margin-bottom: 15px;">يجب تسجيل الدخول أو إنشاء حساب للوصول للمتجر</p>
+            <input type="text" id="authName" placeholder="الاسم" style="display: none;">
+            <input type="email" id="authEmail" placeholder="البريد الإلكتروني">
+            <div class="password-container">
+                <input type="password" id="authPassword" placeholder="كلمة المرور">
+                <span class="eye-icon" id="eyeIcon" onclick="togglePasswordVisibility()">👁️</span>
+            </div>
+            <button class="auth-submit-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">دخول</button>
+            <div class="toggle-auth-mode" id="authToggleText" onclick="toggleAuthMode()">ليس لديك حساب؟ إنشاء حساب جديد</div>
+        </div>
+    </div>
+
+    <script>
+        window.onbeforeunload = function () {
+            window.scrollTo(0, 0);
+        };
+
+        let currentLang = localStorage.getItem("siteLang") || "ar";
+        let selectedProduct = {};
+        let selectedSize = "";
+        let selectedColor = "";
+        let currentType = "";
+        let isSignUpMode = false;
+
+        function startCountdown() {
+            let time = 12 * 3600;
+            setInterval(() => {
+                let hours = Math.floor(time / 3600);
+                let minutes = Math.floor((time % 3600) / 60);
+                let seconds = time % 60;
+                document.getElementById("countdownTimer").textContent = 
+                    `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+                if(time > 0) time--;
+            }, 1000);
+        }
+        startCountdown();
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const themeBtn = document.getElementById("themeToggle");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeBtn.textContent = "☀️";
+            } else {
+                document.body.classList.remove("dark-mode");
+                themeBtn.textContent = "🌙";
+            }
+            updateWishlistButtonsUI();
+        }
+        applyTheme();
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+            document.getElementById("themeToggle").textContent = isDark ? "☀️" : "🌙";
+            updateWishlistButtonsUI();
+        }
+
+        function toggleLanguage() {
+            if (currentLang === "ar") {
+                localStorage.setItem("siteLang", "en");
+            } else {
+                localStorage.setItem("siteLang", "ar");
+            }
+            location.reload();
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            document.getElementById("cartCount").textContent = cart.length;
+        }
+        updateCartCount();
+
+        function updateWishlistCount() {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            document.getElementById("wishlistCount").textContent = wishlist.length;
+        }
+        updateWishlistCount();
+
+        function updateWishlistButtonsUI() {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            document.querySelectorAll(".wishlist-btn").forEach((btn, index) => {
+                let cardId = btn.closest(".card").getAttribute("data-id");
+                if(wishlist.some(item => item.id == cardId)) {
+                    btn.classList.add("active");
+                }
+            });
+        }
+
+        function toggleWishlist(id, nameAr, nameEn, price, img, btn) {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            const index = wishlist.findIndex(item => item.id === id);
+
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                btn.classList.remove("active");
+                showToast(currentLang === 'ar' ? "تم الحذف من المفضلة" : "Removed from wishlist");
+            } else {
+                wishlist.push({ id, nameAr, nameEn, price, img });
+                btn.classList.add("active");
+                showToast(currentLang === 'ar' ? "تمت الإضافة إلى المفضلة ❤️" : "Added to wishlist ❤️");
+            }
+            localStorage.setItem("wishlist", JSON.stringify(wishlist));
+            updateWishlistCount();
+        }
+
+        function toggleWishlistModal() {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            if(wishlist.length === 0) {
+                showToast(currentLang === 'ar' ? "قائمة المفضلة فارغة" : "Your wishlist is empty");
+                return;
+            }
+            let listText = wishlist.map(i => currentLang === 'ar' ? i.nameAr : i.nameEn).join("\n- ");
+            alert((currentLang === 'ar' ? "المنتجات المفضلة لديك:\n- " : "Your Wishlist:\n- ") + listText);
+        }
+
+        function checkUserAuth() {
+            let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const authModal = document.getElementById("authModal");
+            const authNavItem = document.getElementById("authNavItem");
+
+            if (currentUser) {
+                authModal.style.display = "none";
+                authNavItem.innerHTML = `
+                    <span class="user-greeting">${currentLang === 'ar' ? 'مرحباً، ' : 'Hi, '}${currentUser.name}</span>
+                    <button class="auth-btn" onclick="logout()" style="margin-right: 8px;">${currentLang === 'ar' ? 'خروج' : 'Logout'}</button>
+                `;
+            } else {
+                authModal.style.display = "flex";
+                authNavItem.innerHTML = '';
+            }
+        }
+        checkUserAuth();
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById("authPassword");
+            const eyeIcon = document.getElementById("eyeIcon");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                eyeIcon.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                eyeIcon.textContent = "👁️";
+            }
+        }
+
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            const title = document.getElementById("authModalTitle");
+            const subText = document.getElementById("authSubText");
+            const nameInput = document.getElementById("authName");
+            const submitBtn = document.getElementById("authSubmitBtn");
+            const toggleText = document.getElementById("authToggleText");
+
+            if (isSignUpMode) {
+                title.textContent = currentLang === 'ar' ? "إنشاء حساب جديد" : "Sign Up";
+                subText.textContent = currentLang === 'ar' ? "سجل بياناتك لتبدأ التسوق معنا" : "Register your details to start shopping";
+                nameInput.style.display = "block";
+                submitBtn.textContent = currentLang === 'ar' ? "تسجيل" : "Register";
+                toggleText.textContent = currentLang === 'ar' ? "لديك حساب بالفعل؟ تسجيل الدخول" : "Already have an account? Login";
+            } else {
+                title.textContent = currentLang === 'ar' ? "تسجيل الدخول مطلوب" : "Login Required";
+                subText.textContent = currentLang === 'ar' ? "يجب تسجيل الدخول أو إنشاء حساب للوصول للمتجر" : "You must log in or sign up to access the store";
+                nameInput.style.display = "none";
+                submitBtn.textContent = currentLang === 'ar' ? "دخول" : "Login";
+                toggleText.textContent = currentLang === 'ar' ? "ليس لديك حساب؟ إنشاء حساب جديد" : "Don't have an account? Sign Up";
+            }
+        }
+
+        function handleAuthSubmit() {
+            const email = document.getElementById("authEmail").value;
+            const password = document.getElementById("authPassword").value;
+            const name = document.getElementById("authName").value;
+
+            if (!email || !password || (isSignUpMode && !name)) {
+                showToast(currentLang === 'ar' ? "الرجاء ملء جميع الحقول!" : "Please fill in all fields!");
+                return;
+            }
+
+            let userData = { name: isSignUpMode ? name : email.split('@')[0], email, password };
+            localStorage.setItem("currentUser", JSON.stringify(userData));
+            showToast(currentLang === 'ar' ? "تم تسجيل الدخول بنجاح!" : "Logged in successfully!");
+            checkUserAuth();
+        }
+
+        function logout() {
+            localStorage.removeItem("currentUser");
+            checkUserAuth();
+        }
+
+        function openModal(nameAr, nameEn, price, img, descAr, descEn, type) {
+            selectedProduct = { nameAr, nameEn, price, img };
+            currentType = type;
+            document.getElementById("modalImg").src = img;
+            document.getElementById("modalTitle").textContent = currentLang === "ar" ? nameAr : nameEn;
+            document.getElementById("modalDesc").textContent = currentLang === "ar" ? descAr : descEn;
+            document.getElementById("modalPrice").textContent = price + (currentLang === "ar" ? " جنيه" : " EGP");
+
+            const sizeContainer = document.getElementById("sizeOptions");
+            const colorContainer = document.getElementById("colorOptions");
+            const colorGroup = document.getElementById("colorGroup");
+            sizeContainer.innerHTML = "";
+            colorContainer.innerHTML = "";
+
+            if (type === "shoes") {
+                const shoeSizes = ["40", "41", "42", "43", "44"];
+                selectedSize = shoeSizes[0];
+                shoeSizes.forEach((sz, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = `option-btn ${index === 0 ? "selected" : ""}`;
+                    btn.textContent = sz;
+                    btn.onclick = () => selectOption('size', sz, btn);
+                    sizeContainer.appendChild(btn);
+                });
+            } else {
+                const clothingSizes = ["S", "M", "L", "XL"];
+                selectedSize = clothingSizes[0];
+                clothingSizes.forEach((sz, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = `option-btn ${index === 0 ? "selected" : ""}`;
+                    btn.textContent = sz;
+                    btn.onclick = () => selectOption('size', sz, btn);
+                    sizeContainer.appendChild(btn);
+                });
+            }
+
+            if (type === "pants") {
+                colorGroup.style.display = "none";
+                selectedColor = currentLang === "ar" ? "أسود" : "Black";
+            } else {
+                colorGroup.style.display = "block";
+                let colors = [
+                    {ar: "أسود", en: "Black"},
+                    {ar: "أبيض", en: "White"},
+                    {ar: "أحمر", en: "Red"}
+                ];
+                selectedColor = currentLang === "ar" ? colors[0].ar : colors[0].en;
+                colors.forEach((col, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = `option-btn ${index === 0 ? "selected" : ""}`;
+                    btn.textContent = currentLang === "ar" ? col.ar : col.en;
+                    btn.onclick = () => selectOption('color', currentLang === "ar" ? col.ar : col.en, btn);
+                    colorContainer.appendChild(btn);
+                });
+            }
+
+            document.getElementById("productModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("productModal").style.display = "none";
+        }
+
+        function selectOption(type, value, btn) {
+            if (type === "size") {
+                selectedSize = value;
+                document.querySelectorAll("#sizeOptions .option-btn").forEach(b => b.classList.remove("selected"));
+            } else {
+                selectedColor = value;
+                document.querySelectorAll("#colorOptions .option-btn").forEach(b => b.classList.remove("selected"));
+            }
+            btn.classList.add("selected");
+        }
+
+        function confirmAddToCart() {
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            let detailsAr = currentType === "pants" ? `(${selectedSize})` : `(${selectedSize} - ${selectedColor})`;
+            let detailsEn = currentType === "pants" ? `(${selectedSize})` : `(${selectedSize} - ${selectedColor})`;
+
+            cart.push({
+                nameAr: `${selectedProduct.nameAr} ${detailsAr}`,
+                nameEn: `${selectedProduct.nameEn} ${detailsEn}`,
+                price: selectedProduct.price,
+                img: selectedProduct.img
+            });
+            localStorage.setItem("shoppingCart", JSON.stringify(cart));
+            updateCartCount();
+            closeModal();
+
+            showToast(currentLang === "ar" ? "تمت الإضافة إلى سلة المشتريات بنجاح!" : "Added to your cart successfully!");
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        if (currentLang === "en") {
+            const mainHtml = document.getElementById("mainHtml");
+            mainHtml.dir = "ltr";
+            mainHtml.lang = "en";
+            
+            document.getElementById("logoText").textContent = "Ala Zowak";
+            document.getElementById("navHome").textContent = "Home";
+            document.getElementById("navProducts").textContent = "Products";
+            document.getElementById("navCart").textContent = "Cart";
+            document.getElementById("navWishlist").textContent = "Wishlist";
+            document.getElementById("langToggle").textContent = "AR";
+            document.getElementById("pageHeading").textContent = "Featured Products";
+            document.getElementById("pageSubHeading").textContent = "Click on any product to choose size and color";
+            
+            document.getElementById("fAll").textContent = "All";
+            document.getElementById("fTshirt").textContent = "T-Shirts";
+            document.getElementById("fShirt").textContent = "Shirts";
+            document.getElementById("fPants").textContent = "Pants";
+            document.getElementById("fShorts").textContent = "Shorts";
+            document.getElementById("fHoodie").textContent = "Hoodies";
+            document.getElementById("fJacket").textContent = "Jackets";
+            document.getElementById("fShoes").textContent = "Shoes";
+
+            document.getElementById("p1Title").textContent = "T-Shirt";
+            document.getElementById("p1New").textContent = "600 EGP";
+            document.getElementById("p5Title").textContent = "Classic Shirt";
+            document.getElementById("p5Old").textContent = "1500 EGP";
+            document.getElementById("p5New").textContent = "1200 EGP";
+            document.getElementById("p2Title").textContent = "Jeans Pants";
+            document.getElementById("p2New").textContent = "800 EGP";
+            document.getElementById("p6Title").textContent = "Summer Shorts";
+            document.getElementById("p6New").textContent = "500 EGP";
+            document.getElementById("p3Title").textContent = "Winter Hoodie";
+            document.getElementById("p3New").textContent = "700 EGP";
+            document.getElementById("p7Title").textContent = "Winter Jacket";
+            document.getElementById("p7Old").textContent = "3000 EGP";
+            document.getElementById("p7New").textContent = "2400 EGP";
+            document.getElementById("p4Title").textContent = "Shoes";
+            document.getElementById("p4Old").textContent = "1800 EGP";
+            document.getElementById("p4New").textContent = "1500 EGP";
+
+            document.querySelectorAll(".cartBtn").forEach(btn => btn.textContent = "Select Options");
+            document.querySelectorAll(".sale-tag").forEach(tag => tag.textContent = "SALE");
+            document.getElementById("sizeLabel").textContent = "Size:";
+            document.getElementById("colorLabel").textContent = "Color:";
+            document.getElementById("modalAddBtn").textContent = "Add to Cart";
+
+            if (!JSON.parse(localStorage.getItem("currentUser"))) {
+                document.getElementById("authModalTitle").textContent = "Login Required";
+                document.getElementById("authSubText").textContent = "You must log in or sign up to access the store";
+            }
+            document.getElementById("authEmail").placeholder = "Email";
+            document.getElementById("authPassword").placeholder = "Password";
+            document.getElementById("authSubmitBtn").textContent = "Login";
+            document.getElementById("authToggleText").textContent = "Don't have an account? Sign Up";
+            checkUserAuth();
+        }
+        
+        updateWishlistButtonsUI();
+    </script>
+</body>
+</html>
