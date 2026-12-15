@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">عَلَى ذَوْقِـكَ - السلة والطلبات</title>
+    <script>
+        if (!localStorage.getItem("currentUser")) {
+            window.location.replace("index.html");
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --muted-text: #555555;
+            --card-bg: #f9f9f9;
+            --border-color: #e2e2e2;
+            --btn-bg: #000000;
+            --btn-text: #ffffff;
+            --btn-hover: #222222;
+            --nav-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        body.dark-mode {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --muted-text: #aaaaaa;
+            --card-bg: #111111;
+            --border-color: #2c2c2c;
+            --btn-bg: #ffffff;
+            --btn-text: #000000;
+            --btn-hover: #e0e0e0;
+            --nav-bg: rgba(0, 0, 0, 0.96);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            padding-bottom: 105px;
+        }
+
+        header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .admin-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 99px;
+            border: 1.5px solid var(--text-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 12px;
+        }
+
+        .section-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .small-sub-note {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted-text);
+            margin-top: 4px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 1.05fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cart-item-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .item-mini-preview {
+            width: 72px;
+            height: 72px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-mini-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .item-meta {
+            font-size: 13px;
+            color: var(--muted-text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted-text);
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: underline;
+            font-family: 'Cairo', sans-serif;
+            margin-right: 6px;
+        }
+
+        .remove-btn:hover {
+            color: var(--text-color);
+        }
+
+        .checkout-box, .tracking-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .checkout-box h2, .tracking-box h2 {
+            font-size: 18px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .promo-group, .track-search-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .promo-group input, .checkout-input, .payment-select, .track-search-group input, .custom-reason-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+        }
+
+        .details-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .details-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 560px) {
+            .details-grid-2, .details-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payment-extra-panel {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-color);
+            border: 1.5px solid var(--text-color);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .payment-extra-panel.open {
+            display: flex;
+        }
+
+        .payment-panel-title {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .transfer-preview-box {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .transfer-preview-box.has-file {
+            display: flex;
+        }
+
+        .transfer-preview-box img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .transfer-file-name {
+            font-size: 12px;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .apply-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 0 16px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--muted-text);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 800;
+            border-top: 2px solid var(--text-color);
+            padding-top: 12px;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 14px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .field-hint {
+            font-size: 11px;
+            color: var(--muted-text);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .checkout-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .confirm-order-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .confirm-order-btn:hover {
+            background: var(--btn-hover);
+        }
+
+        .clear-cart-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .tracking-section-wrap {
+            margin-top: 32px;
+        }
+
+        .order-card-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .order-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .order-top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .order-id-badge {
+            font-weight: 800;
+            font-size: 13px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .cancel-order-btn, .manage-order-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1.5px solid var(--text-color);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cancel-order-btn:hover, .manage-order-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .admin-controls-row {
+            display: none;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+        }
+
+        .admin-controls-row.active {
+            display: flex;
+        }
+
+        .admin-action-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 1px solid var(--text-color);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .admin-delete-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1.5px solid var(--text-color);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .admin-delete-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .order-address-line {
+            font-size: 13px;
+            color: var(--muted-text);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .order-items-line {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .steps-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 650px) {
+            .steps-track {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .step-box {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted-text);
+            background: var(--card-bg);
+        }
+
+        .step-box.done {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border-color: var(--btn-bg);
+        }
+
+        .cancel-summary-preview {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .cancel-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 3000;
+        }
+
+        .cancel-modal-backdrop.open {
+            display: flex;
+        }
+
+        .cancel-modal-card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cancel-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .cancel-modal-head h3 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .modal-close-x {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .reasons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reason-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--card-bg);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .reason-option input {
+            accent-color: var(--text-color);
+            cursor: pointer;
+        }
+
+        .custom-reason-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .custom-reason-wrap.active {
+            display: flex;
+        }
+
+        .cancel-error-msg {
+            font-size: 12px;
+            font-weight: 800;
+            color: #d93025;
+            min-height: 18px;
+            text-align: center;
+        }
+
+        .vault-section-box {
+            display: none;
+            margin-top: 28px;
+        }
+
+        .vault-section-box.active {
+            display: block;
+        }
+
+        .vault-card {
+            background: var(--bg-color);
+            border: 1px dashed var(--text-color);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .goodbye-banner {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .goodbye-banner.show {
+            display: flex;
+        }
+
+        .goodbye-card {
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            border-radius: 20px;
+            padding: 28px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .goodbye-card p {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        .goodbye-card span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted-text);
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120px) scale(0.9);
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 15px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-notification.show {
+            transform: translateX(-50%) translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--muted-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--text-color);
+        }
+
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 10px;
+            padding: 1px 5px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastBox" class="toast-notification">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span id="toastText">ذوقك حلو</span>
+    </div>
+
+    <div id="goodbyeBanner" class="goodbye-banner" onclick="hideGoodbyeBanner()">
+        <div class="goodbye-card" onclick="event.stopPropagation()">
+            <p id="goodbyeMessageText">ذوقك حلو</p>
+            <span id="goodbyeSubText"></span>
+        </div>
+    </div>
+
+    <div id="cancelOrderModal" class="cancel-modal-backdrop" onclick="closeCancelModalOnBackdrop(event)">
+        <div class="cancel-modal-card">
+            <div class="cancel-modal-head">
+                <h3 id="cancelModalTitle">هتلغي الطلب ليه؟</h3>
+                <button type="button" class="modal-close-x" onclick="closeCancelModal()">✕</button>
+            </div>
+
+            <div class="cancel-summary-preview" id="cancelOrderSummaryBox"></div>
+
+            <p style="font-size: 13px; color: var(--muted-text);" id="cancelModalSubtitle">لازم تختار سبب يخص اللبس أو القطعة الأول:</p>
+
+            <div class="reasons-list" id="cancelReasonsList">
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="المقاس مش مناسب (أوسع أو أضيق)" onchange="toggleCustomReasonBox()">
+                    <span>المقاس مش مناسب (أوسع أو أضيق)</span>
+                </label>
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="خامة اللبس أو ثقله مختلف عن اللي كنت عايزه" onchange="toggleCustomReasonBox()">
+                    <span>خامة اللبس أو ثقله مختلف عن اللي كنت عايزه</span>
+                </label>
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="غيرت رأيي في تنسيق الطقم أو القطعة مع لبسي" onchange="toggleCustomReasonBox()">
+                    <span>غيرت رأيي في تنسيق الطقم أو القطعة مع لبسي</span>
+                </label>
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="حابب أبدل القطعة بستايل أو موديل تاني" onchange="toggleCustomReasonBox()">
+                    <span>حابب أبدل القطعة بستايل أو موديل تاني</span>
+                </label>
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="محتاج القطعة في وقت تاني مش دلوقتي" onchange="toggleCustomReasonBox()">
+                    <span>محتاج القطعة في وقت تاني مش دلوقتي</span>
+                </label>
+                <label class="reason-option">
+                    <input type="radio" name="cancelReasonRadio" value="OTHER" id="otherReasonRadio" onchange="toggleCustomReasonBox()">
+                    <span id="otherReasonLabel">سبب آخر</span>
+                </label>
+            </div>
+
+            <div class="custom-reason-wrap" id="customReasonWrap">
+                <input type="text" id="customReasonInput" class="custom-reason-input" placeholder="اكتب سبب الإلغاء هنا...">
+            </div>
+
+            <div class="cancel-error-msg" id="cancelReasonError"></div>
+            <button type="button" class="confirm-order-btn" id="confirmCancelOrderBtn" onclick="confirmOrderCancellation()">تأكيد إلغاء الطلب</button>
+        </div>
+    </div>
+
+    <div id="manageOrderModal" class="cancel-modal-backdrop" onclick="closeManageModalOnBackdrop(event)">
+        <div class="cancel-modal-card">
+            <div class="cancel-modal-head">
+                <h3 id="manageModalTitle">تفاصيل وتعديل الطلب</h3>
+                <button type="button" class="modal-close-x" onclick="closeManageModal()">✕</button>
+            </div>
+
+            <div class="cancel-summary-preview" id="manageOrderItemsPreview"></div>
+
+            <div>
+                <div class="field-hint" id="editNameLabel">الاسم</div>
+                <input type="text" id="editOrderName" class="checkout-input">
+            </div>
+
+            <div class="details-grid-2">
+                <div>
+                    <div class="field-hint" id="editPhoneLabel">رقم الهاتف</div>
+                    <input type="tel" id="editOrderPhone" class="checkout-input">
+                </div>
+                <div>
+                    <div class="field-hint" id="editGovLabel">المحافظة</div>
+                    <input type="text" id="editOrderGov" class="checkout-input">
+                </div>
+            </div>
+
+            <div>
+                <div class="field-hint" id="editStreetLabel">الشارع</div>
+                <input type="text" id="editOrderStreet" class="checkout-input">
+            </div>
+
+            <div class="details-grid-3">
+                <div>
+                    <div class="field-hint" id="editBldgLabel">رقم العقار</div>
+                    <input type="text" id="editOrderBuilding" class="checkout-input">
+                </div>
+                <div>
+                    <div class="field-hint" id="editFloorLabel">الدور</div>
+                    <input type="text" id="editOrderFloor" class="checkout-input">
+                </div>
+                <div>
+                    <div class="field-hint" id="editAptLabel">رقم الشقة</div>
+                    <input type="text" id="editOrderApt" class="checkout-input">
+                </div>
+            </div>
+
+            <div class="details-grid-2">
+                <div>
+                    <div class="field-hint" id="editTimeLabel">الساعة المفضلة للاستلام</div>
+                    <input type="text" id="editOrderTime" class="checkout-input">
+                </div>
+                <div>
+                    <div class="field-hint" id="editPayLabel">طريقة الدفع</div>
+                    <input type="text" id="editOrderPayment" class="checkout-input">
+                </div>
+            </div>
+
+            <button type="button" class="confirm-order-btn" id="saveOrderEditsBtn" onclick="saveOrderEdits()">حفظ التعديلات</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand-logo" id="logoText">عَلَى ذَوْقِـكَ</div>
+        <div class="top-controls">
+            <button class="icon-btn" id="adminToggleBtn" onclick="toggleAdminMode()">وضع الأدمن</button>
+            <button class="icon-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">الوضع الليلي</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h1 id="cartHeading">سلة المشتريات</h1>
+                <p class="small-sub-note" id="cartSmallSubNote">نَقِّـي يَلَّا عَلَى ذَوْقِـكَ ... امْلِي السَّلَّـة</p>
+            </div>
+            <a href="products.html" class="icon-btn" style="text-decoration: none;" id="continueShopBtn">متابعة التسوق</a>
+        </div>
+
+        <div id="cartContent"></div>
+
+        <div class="tracking-section-wrap" id="ordersSection">
+            <div class="tracking-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                    <h2 id="trackingHeading" style="border: none; padding: 0;">الطلبات ومتابعة التوصيل</h2>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span id="adminStatusBadge" class="admin-badge" style="display: none;">وضع الأدمن مفعّل</span>
+                        <span id="activeOrdersBadge" class="order-id-badge">0 طلب</span>
+                    </div>
+                </div>
+                <div class="track-search-group">
+                    <input type="text" id="trackSearchInput" oninput="renderTrackedOrders()" placeholder="ابحث برقم الطلب (مثال: ZDK-1024) أو اسم العميل أو المحافظة...">
+                </div>
+                <div id="trackedOrdersList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+            </div>
+        </div>
+
+        <div class="vault-section-box" id="cancelVaultSection">
+            <div class="tracking-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                    <h2 id="vaultHeading" style="border: none; padding: 0;">خزنة الطلبات الملغاة وأسبابها (أدمن)</h2>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button type="button" class="admin-delete-btn" id="clearVaultBtn" onclick="clearCancelledVault()">تفريغ الخزنة</button>
+                        <span id="vaultCountBadge" class="order-id-badge">0 ملغي</span>
+                    </div>
+                </div>
+                <div id="cancelledVaultList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span id="navHome">الرئيسية</span>
+        </a>
+        <a href="products.html" class="nav-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span id="navProducts">المنتجات</span>
+        </a>
+        <a href="products.html#favoritesSection" class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="nav-badge" id="favCountBadge">0</span>
+            <span id="navFav">المفضلة</span>
+        </a>
+        <a href="cart.html" class="nav-item active">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="nav-badge" id="cartCountBadge">0</span>
+            <span id="navCart">السلة</span>
+        </a>
+    </nav>
+
+    <script>
+        let currentLang = localStorage.getItem("siteLang") || "ar";
+        let discountPercent = 0;
+        let pendingCancelOrderId = null;
+        let editingOrderId = null;
+        let goodbyeTimeout = null;
+        let uploadedTransferData = null;
+        let isAdminUnlocked = false;
+
+        const ADMIN_SECRET_CODE = "abo zain 456657";
+
+        const productThumbById = {
+            1: "images/oakley-fgl-boa-1.jpg",
+            2: "images/phantom-zipper-hoodie-1.jpg",
+            3: "images/fur-phantom-hoodie-black-1.jpg",
+            4: "images/the-asili-serious-baggy-jeans-1.jpg",
+            5: "images/the-asili-mighty-baggy-jeans-1.jpg",
+            6: "images/fenix-camo-zipper-1.jpg",
+            7: "images/outline-set-1.jpg",
+            8: "images/dragon-set-1.jpg"
+        };
+
+        const localizedNamesById = {
+            1: { ar: "جاكيت أوكلي FGL بوا", en: "Oakley FGL BOA Jacket" },
+            2: { ar: "هودي فانتوم بسحاب", en: "Phantom Zipper Hoodie" },
+            3: { ar: "هودي فانتوم فرو أسود", en: "Fur Phantom Hoodie Black" },
+            4: { ar: "بنطلون ذا أصلي سيريس باجي جينز", en: "THE ASILI SERIOUS BAGGY JEANS" },
+            5: { ar: "بنطلون ذا أصلي مايتي باجي جينز", en: "THE ASILI MIGHTY BAGGY JEANS" },
+            6: { ar: "فينيكس كامو بسحاب", en: "FENIX CAMO ZIPPER" },
+            7: { ar: "طقم أوتلاين", en: "OUTLINE SET" },
+            8: { ar: "طقم دراجون", en: "Dragon Set" }
+        };
+
+        function getLocalizedItemName(item) {
+            if (item && item.id && localizedNamesById[item.id]) {
+                return localizedNamesById[item.id][currentLang] || item.name;
+            }
+            return item.name || "";
+        }
+
+        const orderStagesAr = [
+            "تم تسجيل الطلب",
+            "قيد التجهيز والتنسيق",
+            "خرج مع المندوب",
+            "تم التسليم"
+        ];
+
+        const orderStagesEn = [
+            "Order Placed",
+            "Preparing & Packing",
+            "Out for Delivery",
+            "Delivered"
+        ];
+
+        function playChaChingSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                if (ctx.state === "suspended") ctx.resume();
+                const now = ctx.currentTime;
+
+                const drawerDur = 0.14;
+                const bufSize = Math.floor(ctx.sampleRate * drawerDur);
+                const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+                const output = noiseBuf.getChannelData(0);
+                for (let i = 0; i < bufSize; i++) {
+                    const env = Math.sin((i / bufSize) * Math.PI);
+                    output[i] = (Math.random() * 2 - 1) * env;
+                }
+                const noise = ctx.createBufferSource();
+                noise.buffer = noiseBuf;
+
+                const hpFilter = ctx.createBiquadFilter();
+                hpFilter.type = "highpass";
+                hpFilter.frequency.setValueAtTime(2400, now);
+
+                const noiseGain = ctx.createGain();
+                noiseGain.gain.setValueAtTime(0.35, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.01, now + drawerDur);
+
+                noise.connect(hpFilter);
+                hpFilter.connect(noiseGain);
+                noiseGain.connect(ctx.destination);
+                noise.start(now);
+
+                const bellHits = [
+                    { time: now + 0.09, freqs: [1760, 2637, 3520, 4698], dur: 0.45, vol: 0.22 },
+                    { time: now + 0.19, freqs: [2093, 3136, 4186, 5587], dur: 0.65, vol: 0.28 }
+                ];
+
+                bellHits.forEach(hit => {
+                    hit.freqs.forEach((f, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = idx % 2 === 0 ? "triangle" : "sine";
+                        osc.frequency.setValueAtTime(f, hit.time);
+
+                        const amp = hit.vol / (idx + 1.2);
+                        gain.gain.setValueAtTime(0.0001, hit.time);
+                        gain.gain.linearRampToValueAtTime(amp, hit.time + 0.008);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, hit.time + hit.dur);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(hit.time);
+                        osc.stop(hit.time + hit.dur + 0.02);
+                    });
+                });
+            } catch (e) {}
+        }
+
+        function showCenterBanner(mainMsg, subMsg = "") {
+            const banner = document.getElementById("goodbyeBanner");
+            const subEl = document.getElementById("goodbyeSubText");
+            document.getElementById("goodbyeMessageText").textContent = mainMsg;
+            if (subEl) {
+                subEl.textContent = subMsg;
+                subEl.style.display = subMsg ? "block" : "none";
+            }
+            banner.classList.add("show");
+
+            if (goodbyeTimeout) clearTimeout(goodbyeTimeout);
+            goodbyeTimeout = setTimeout(() => {
+                hideGoodbyeBanner();
+            }, 3400);
+        }
+
+        function hideGoodbyeBanner() {
+            document.getElementById("goodbyeBanner").classList.remove("show");
+            if (goodbyeTimeout) {
+                clearTimeout(goodbyeTimeout);
+                goodbyeTimeout = null;
+            }
+        }
+
+        function updateAdminUI() {
+            const btn = document.getElementById("adminToggleBtn");
+            const badge = document.getElementById("adminStatusBadge");
+            const vaultSection = document.getElementById("cancelVaultSection");
+            const clearVaultBtn = document.getElementById("clearVaultBtn");
+
+            if (clearVaultBtn) {
+                clearVaultBtn.textContent = currentLang === "ar" ? "تفريغ الخزنة" : "Clear Vault";
+            }
+
+            if (isAdminUnlocked) {
+                btn.textContent = currentLang === "ar" ? "خروج من الأدمن" : "Exit Admin";
+                if (badge) {
+                    badge.style.display = "inline-block";
+                    badge.textContent = currentLang === "ar" ? "وضع الأدمن مفعّل" : "Admin Active";
+                }
+                if (vaultSection) {
+                    vaultSection.classList.add("active");
+                    renderCancelledVault();
+                }
+            } else {
+                btn.textContent = currentLang === "ar" ? "وضع الأدمن" : "Admin Mode";
+                if (badge) badge.style.display = "none";
+                if (vaultSection) vaultSection.classList.remove("active");
+            }
+        }
+
+        function toggleAdminMode() {
+            if (isAdminUnlocked) {
+                isAdminUnlocked = false;
+                updateAdminUI();
+                renderTrackedOrders();
+                showToast(currentLang === "ar" ? "تم إغلاق وضع الأدمن" : "Admin mode closed");
+                return;
+            }
+
+            const enteredCode = prompt(
+                currentLang === "ar"
+                    ? "أدخل الكود السري الخاص بالمالك لفتح وضع الأدمن:"
+                    : "Enter owner secret code to unlock Admin Mode:"
+            );
+
+            if (enteredCode === null) return;
+
+            if (enteredCode.trim() === ADMIN_SECRET_CODE) {
+                isAdminUnlocked = true;
+                updateAdminUI();
+                renderTrackedOrders();
+                showToast(currentLang === "ar" ? "تم تفعيل وضع الأدمن بنجاح" : "Admin mode unlocked");
+            } else {
+                showToast(currentLang === "ar" ? "الكود السري غير صحيح" : "Invalid admin code");
+            }
+        }
+
+        function advanceOrderStage(orderId) {
+            if (!isAdminUnlocked) return;
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx === -1) return;
+
+            const currentStage = Number(orders[idx].stageIndex) || 0;
+            orders[idx].stageIndex = (currentStage + 1) % orderStagesAr.length;
+            localStorage.setItem("storeOrders", JSON.stringify(orders));
+            renderTrackedOrders();
+            showToast(currentLang === "ar" ? "تم تحديث مرحلة الطلب" : "Order stage updated");
+        }
+
+        function adminDeleteOrder(orderId) {
+            if (!isAdminUnlocked) return;
+            let orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            orders = orders.filter(o => o.id !== orderId);
+            localStorage.setItem("storeOrders", JSON.stringify(orders));
+            renderTrackedOrders();
+            showToast(currentLang === "ar" ? "تم حذف الطلب" : "Order deleted");
+        }
+
+        function clearCancelledVault() {
+            if (!isAdminUnlocked) return;
+            localStorage.removeItem("cancelledOrdersVault");
+            renderCancelledVault();
+            showToast(currentLang === "ar" ? "تم تفريغ خزنة الطلبات الملغاة" : "Cancelled orders vault cleared");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toastBox");
+            document.getElementById("toastText").textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => { toast.classList.remove("show"); }, 3500);
+        }
+
+        function toggleCustomReasonBox() {
+            const isOther = document.getElementById("otherReasonRadio").checked;
+            const wrap = document.getElementById("customReasonWrap");
+            const input = document.getElementById("customReasonInput");
+            document.getElementById("cancelReasonError").textContent = "";
+
+            if (isOther) {
+                wrap.classList.add("active");
+                input.focus();
+            } else {
+                wrap.classList.remove("active");
+                input.value = "";
+            }
+        }
+
+        function openCancelOrderModal(orderId) {
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            pendingCancelOrderId = orderId;
+            const curr = currentLang === "ar" ? "ج.م" : "EGP";
+            const itemsText = Array.isArray(order.items) && order.items.length > 0
+                ? order.items.map(it => `${getLocalizedItemName(it)} (${it.size || "L"} × ${it.qty})`).join(" | ")
+                : "";
+
+            document.getElementById("cancelOrderSummaryBox").innerHTML = `
+                <div><strong>${currentLang === "ar" ? "أنت على وشك إلغاء الطلب:" : "You are canceling order:"}</strong> ${order.id} (${order.total} ${curr})</div>
+                ${itemsText ? `<div style="color: var(--muted-text);">${currentLang === "ar" ? "القطع:" : "Items:"} ${itemsText}</div>` : ""}
+            `;
+
+            document.getElementById("cancelReasonError").textContent = "";
+            document.querySelectorAll('input[name="cancelReasonRadio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById("customReasonInput").value = "";
+            document.getElementById("customReasonWrap").classList.remove("active");
+            document.getElementById("cancelOrderModal").classList.add("open");
+        }
+
+        function closeCancelModal() {
+            pendingCancelOrderId = null;
+            document.getElementById("cancelReasonError").textContent = "";
+            document.getElementById("cancelOrderModal").classList.remove("open");
+        }
+
+        function closeCancelModalOnBackdrop(event) {
+            if (event.target.id === "cancelOrderModal") {
+                closeCancelModal();
+            }
+        }
+
+        function confirmOrderCancellation() {
+            if (!pendingCancelOrderId) return;
+
+            const selectedReason = document.querySelector('input[name="cancelReasonRadio"]:checked');
+            const errEl = document.getElementById("cancelReasonError");
+
+            if (!selectedReason) {
+                errEl.textContent = currentLang === "ar"
+                    ? "لازم تختار سبب من القائمة الأول عشان نكمل الإلغاء."
+                    : "Please select a reason from the list before canceling.";
+                return;
+            }
+
+            let reasonText = selectedReason.value;
+            if (selectedReason.value === "OTHER") {
+                const customText = document.getElementById("customReasonInput").value.trim();
+                if (!customText) {
+                    errEl.textContent = currentLang === "ar"
+                        ? "اكتب السبب بتاعك الأول في خانة السبب الآخر."
+                        : "Please write your custom reason first.";
+                    return;
+                }
+                reasonText = customText;
+            }
+
+            let orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const targetOrder = orders.find(o => o.id === pendingCancelOrderId);
+
+            if (targetOrder) {
+                const vault = JSON.parse(localStorage.getItem("cancelledOrdersVault")) || [];
+                vault.unshift({
+                    id: targetOrder.id,
+                    name: targetOrder.name,
+                    total: targetOrder.total,
+                    pieces: targetOrder.pieces,
+                    items: targetOrder.items || [],
+                    reason: reasonText,
+                    cancelledAt: new Date().toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US")
+                });
+                localStorage.setItem("cancelledOrdersVault", JSON.stringify(vault));
+            }
+
+            orders = orders.filter(o => o.id !== pendingCancelOrderId);
+            localStorage.setItem("storeOrders", JSON.stringify(orders));
+
+            closeCancelModal();
+            renderTrackedOrders();
+            if (isAdminUnlocked) renderCancelledVault();
+            showCenterBanner(
+                currentLang === "ar" ? "هستناك عشان تنقي على ذوقك تاني" : "I'll wait for you to pick to your taste again"
+            );
+        }
+
+        function renderCancelledVault() {
+            const listEl = document.getElementById("cancelledVaultList");
+            const badgeEl = document.getElementById("vaultCountBadge");
+            if (!listEl || !badgeEl) return;
+
+            const vault = JSON.parse(localStorage.getItem("cancelledOrdersVault")) || [];
+            badgeEl.textContent = currentLang === "ar" ? `${vault.length} ملغي` : `${vault.length} cancelled`;
+
+            if (vault.length === 0) {
+                listEl.innerHTML = `<p style="color: var(--muted-text); font-size: 13px;">${currentLang === "ar" ? "لا توجد طلبات ملغاة في الخزنة حالياً." : "No cancelled orders in the vault yet."}</p>`;
+                return;
+            }
+
+            const curr = currentLang === "ar" ? "ج.م" : "EGP";
+            listEl.innerHTML = vault.map(item => {
+                const itemsText = Array.isArray(item.items) && item.items.length > 0
+                    ? item.items.map(it => `${getLocalizedItemName(it)} (${it.size || "L"} × ${it.qty})`).join(" | ")
+                    : "";
+                return `
+                    <div class="vault-card">
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                            <strong>${item.id} — ${item.name || ""} (${item.total} ${curr})</strong>
+                            <span style="color: var(--muted-text); font-size: 12px;">${item.cancelledAt || ""}</span>
+                        </div>
+                        ${itemsText ? `<div><strong>${currentLang === "ar" ? "القطع:" : "Items:"}</strong> ${itemsText}</div>` : ""}
+                        <div><strong>${currentLang === "ar" ? "سبب الإلغاء:" : "Reason:"}</strong> ${item.reason}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openManageOrderModal(orderId) {
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            editingOrderId = orderId;
+            const curr = currentLang === "ar" ? "ج.م" : "EGP";
+            const itemsText = Array.isArray(order.items) && order.items.length > 0
+                ? order.items.map(it => `${getLocalizedItemName(it)} (${currentLang === "ar" ? "مقاس" : "Size"} ${it.size || "L"} × ${it.qty})`).join(" | ")
+                : "";
+
+            document.getElementById("manageOrderItemsPreview").innerHTML = `
+                <div><strong>${currentLang === "ar" ? "رقم الطلب:" : "Order ID:"}</strong> ${order.id} — ${order.total} ${curr}</div>
+                ${itemsText ? `<div style="color: var(--muted-text);">${itemsText}</div>` : ""}
+            `;
+
+            document.getElementById("editOrderName").value = order.name || "";
+            document.getElementById("editOrderPhone").value = order.phone || "";
+            document.getElementById("editOrderGov").value = order.gov || "";
+            document.getElementById("editOrderStreet").value = order.street || "";
+            document.getElementById("editOrderBuilding").value = order.building || "";
+            document.getElementById("editOrderFloor").value = order.floor || "";
+            document.getElementById("editOrderApt").value = order.apt || "";
+            document.getElementById("editOrderTime").value = order.deliveryTime || "";
+            document.getElementById("editOrderPayment").value = order.payment || "";
+
+            document.getElementById("manageOrderModal").classList.add("open");
+        }
+
+        function closeManageModal() {
+            editingOrderId = null;
+            document.getElementById("manageOrderModal").classList.remove("open");
+        }
+
+        function closeManageModalOnBackdrop(event) {
+            if (event.target.id === "manageOrderModal") {
+                closeManageModal();
+            }
+        }
+
+        function saveOrderEdits() {
+            if (!editingOrderId) return;
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const idx = orders.findIndex(o => o.id === editingOrderId);
+            if (idx === -1) return;
+
+            const newName = document.getElementById("editOrderName").value.trim();
+            const newGov = document.getElementById("editOrderGov").value.trim();
+            const newStreet = document.getElementById("editOrderStreet").value.trim();
+
+            if (!newName || !newGov || !newStreet) {
+                showToast(currentLang === "ar" ? "يرجى إبقاء الاسم والمحافظة والشارع" : "Please keep name, governorate, and street");
+                return;
+            }
+
+            orders[idx].name = newName;
+            orders[idx].phone = document.getElementById("editOrderPhone").value.trim();
+            orders[idx].gov = newGov;
+            orders[idx].street = newStreet;
+            orders[idx].building = document.getElementById("editOrderBuilding").value.trim();
+            orders[idx].floor = document.getElementById("editOrderFloor").value.trim();
+            orders[idx].apt = document.getElementById("editOrderApt").value.trim();
+            orders[idx].deliveryTime = document.getElementById("editOrderTime").value.trim() || (currentLang === "ar" ? "أي وقت مناسب" : "Anytime");
+            orders[idx].payment = document.getElementById("editOrderPayment").value.trim();
+
+            localStorage.setItem("storeOrders", JSON.stringify(orders));
+            closeManageModal();
+            renderTrackedOrders();
+            showToast(currentLang === "ar" ? "ذوقك حلو — تم تحديث بيانات الطلب" : "Great taste — Order updated");
+        }
+
+        function handlePaymentMethodChange() {
+            const select = document.getElementById("paymentMethod");
+            const visaPanel = document.getElementById("visaDetailsPanel");
+            const walletPanel = document.getElementById("walletTransferPanel");
+            if (!select || !visaPanel || !walletPanel) return;
+
+            const method = select.value;
+            visaPanel.classList.toggle("open", method === "VISA");
+            walletPanel.classList.toggle("open", method === "WALLET");
+        }
+
+        function handleTransferReceiptChange(event) {
+            const file = event.target.files && event.target.files[0];
+            const previewBox = document.getElementById("transferPreviewBox");
+            const previewImg = document.getElementById("transferPreviewImg");
+            const fileNameEl = document.getElementById("transferFileName");
+
+            if (!file) {
+                uploadedTransferData = null;
+                if (previewBox) previewBox.classList.remove("has-file");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                uploadedTransferData = {
+                    name: file.name,
+                    dataUrl: e.target.result
+                };
+                if (previewImg) previewImg.src = e.target.result;
+                if (fileNameEl) fileNameEl.textContent = file.name;
+                if (previewBox) previewBox.classList.add("has-file");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function getGroupedCart() {
+            const rawCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            const grouped = [];
+
+            rawCart.forEach(item => {
+                const itemSize = item.size || "L";
+                const existing = grouped.find(g => g.id === item.id && (g.size || "L") === itemSize);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    grouped.push({ ...item, size: itemSize, qty: 1 });
+                }
+            });
+            return grouped;
+        }
+
+        function updateQuantity(id, size, delta) {
+            let rawCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            if (delta > 0) {
+                const sample = rawCart.find(i => i.id === id && (i.size || "L") === size) || rawCart.find(i => i.id === id);
+                if (sample) rawCart.push({ ...sample, size });
+            } else {
+                const idx = rawCart.findIndex(i => i.id === id && (i.size || "L") === size);
+                if (idx > -1) {
+                    const remainingOfSame = rawCart.filter(i => i.id === id && (i.size || "L") === size).length - 1;
+                    rawCart.splice(idx, 1);
+                    if (remainingOfSame <= 0) {
+                        showToast(currentLang === "ar" ? "تمت إزالة القطعة من السلة" : "Item removed from cart");
+                    }
+                }
+            }
+            localStorage.setItem("shoppingCart", JSON.stringify(rawCart));
+            renderCart();
+            updateBadges();
+        }
+
+        function removeGroup(id, size) {
+            let rawCart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            rawCart = rawCart.filter(i => !(i.id === id && (i.size || "L") === size));
+            localStorage.setItem("shoppingCart", JSON.stringify(rawCart));
+            renderCart();
+            updateBadges();
+            showToast(currentLang === "ar" ? "تم حذف المجموعة من السلة" : "Item group removed");
+        }
+
+        function clearEntireCart() {
+            localStorage.removeItem("shoppingCart");
+            discountPercent = 0;
+            uploadedTransferData = null;
+            renderCart();
+            updateBadges();
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById("promoInput").value.trim().toUpperCase();
+            if (code === "ZOWAK10" || code === "ALA10") {
+                discountPercent = 10;
+                showToast(currentLang === "ar" ? "تم تطبيق خصم 10% - ذوقك حلو" : "10% Discount Applied - Your taste is great");
+            } else {
+                discountPercent = 0;
+                showToast(currentLang === "ar" ? "كود الخصم غير صحيح (جرب ZOWAK10)" : "Invalid code (Try ZOWAK10)");
+            }
+            renderCart();
+        }
+
+        function captureCheckoutFormSnapshot() {
+            const nameEl = document.getElementById("custName");
+            if (!nameEl) return null;
+            return {
+                name: nameEl.value,
+                phone: document.getElementById("custPhone")?.value || "",
+                gov: document.getElementById("custGov")?.value || "",
+                deliveryTime: document.getElementById("deliveryTime")?.value || "",
+                street: document.getElementById("custStreet")?.value || "",
+                building: document.getElementById("custBuilding")?.value || "",
+                floor: document.getElementById("custFloor")?.value || "",
+                apt: document.getElementById("custApt")?.value || "",
+                paymentMethod: document.getElementById("paymentMethod")?.value || "COD",
+                visaHolder: document.getElementById("visaHolderName")?.value || "",
+                visaCard: document.getElementById("visaCardNumber")?.value || "",
+                visaExpiry: document.getElementById("visaExpiry")?.value || "",
+                visaCvv: document.getElementById("visaCvv")?.value || ""
+            };
+        }
+
+        function restoreCheckoutFormSnapshot(snap) {
+            const savedProfile = JSON.parse(localStorage.getItem("savedCustomerProfile")) || {};
+            const data = snap || savedProfile;
+            if (!data) return;
+
+            if (document.getElementById("custName") && data.name) document.getElementById("custName").value = data.name;
+            if (document.getElementById("custPhone") && data.phone) document.getElementById("custPhone").value = data.phone;
+            if (document.getElementById("custGov") && data.gov) document.getElementById("custGov").value = data.gov;
+            if (document.getElementById("deliveryTime") && data.deliveryTime) document.getElementById("deliveryTime").value = data.deliveryTime;
+            if (document.getElementById("custStreet") && data.street) document.getElementById("custStreet").value = data.street;
+            if (document.getElementById("custBuilding") && data.building) document.getElementById("custBuilding").value = data.building;
+            if (document.getElementById("custFloor") && data.floor) document.getElementById("custFloor").value = data.floor;
+            if (document.getElementById("custApt") && data.apt) document.getElementById("custApt").value = data.apt;
+
+            if (snap) {
+                if (document.getElementById("paymentMethod")) {
+                    document.getElementById("paymentMethod").value = snap.paymentMethod || "COD";
+                    handlePaymentMethodChange();
+                }
+                if (document.getElementById("visaHolderName")) document.getElementById("visaHolderName").value = snap.visaHolder || "";
+                if (document.getElementById("visaCardNumber")) document.getElementById("visaCardNumber").value = snap.visaCard || "";
+                if (document.getElementById("visaExpiry")) document.getElementById("visaExpiry").value = snap.visaExpiry || "";
+                if (document.getElementById("visaCvv")) document.getElementById("visaCvv").value = snap.visaCvv || "";
+            }
+        }
+
+        function renderCart(preservedSnap = null) {
+            const snap = preservedSnap || captureCheckoutFormSnapshot();
+            const container = document.getElementById("cartContent");
+            const groupedItems = getGroupedCart();
+
+            if (groupedItems.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h2 style="margin-bottom: 8px;">${currentLang === 'ar' ? 'سلة المشتريات فارغة' : 'Your cart is empty'}</h2>
+                        <p class="small-sub-note" style="margin-bottom: 18px;">${currentLang === 'ar' ? 'نَقِّـي يَلَّا عَلَى ذَوْقِـكَ ... امْلِي السَّلَّـة' : 'Pick to your taste ... fill up the cart'}</p>
+                        <a href="products.html" class="confirm-order-btn" style="text-decoration: none; display: inline-block; padding: 10px 26px;">
+                            ${currentLang === 'ar' ? 'تصفح المنتجات' : 'Browse Products'}
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotal = 0;
+            let totalPieces = 0;
+            const curr = currentLang === 'ar' ? 'ج.م' : 'EGP';
+
+            const itemsHTML = groupedItems.map(item => {
+                const lineTotal = item.price * item.qty;
+                subtotal += lineTotal;
+                totalPieces += item.qty;
+                const imgSrc = productThumbById[item.id] || "images/oakley-fgl-boa-1.jpg";
+                const itemSize = item.size || "L";
+                const displayName = getLocalizedItemName(item);
+                return `
+                    <div class="cart-item-card">
+                        <div class="item-mini-preview">
+                            <img src="${imgSrc}" alt="${displayName}">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-title">${displayName}</div>
+                            <div class="item-meta">
+                                <span>${item.price} ${curr} × ${item.qty} = <strong>${lineTotal} ${curr}</strong></span>
+                                <span>•</span>
+                                <strong>${currentLang === 'ar' ? 'المقاس:' : 'Size:'} ${itemSize}</strong>
+                            </div>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, '${itemSize}', 1)">+</button>
+                            <span style="font-weight: 800; min-width: 20px; text-align: center;">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQuantity(${item.id}, '${itemSize}', -1)">-</button>
+                            <button class="remove-btn" onclick="removeGroup(${item.id}, '${itemSize}')">${currentLang === 'ar' ? 'حذف' : 'Remove'}</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const discountAmount = Math.round(subtotal * (discountPercent / 100));
+            const finalTotal = subtotal - discountAmount;
+
+            container.innerHTML = `
+                <div class="cart-layout">
+                    <div class="cart-items-list">${itemsHTML}</div>
+
+                    <div class="checkout-box">
+                        <h2>${currentLang === 'ar' ? 'ملخص السلة وإتمام الطلب' : 'Cart Summary & Checkout'}</h2>
+                        
+                        <div class="promo-group">
+                            <input type="text" id="promoInput" placeholder="${currentLang === 'ar' ? 'كود الخصم (جرب ZOWAK10)' : 'Promo code (Try ZOWAK10)'}">
+                            <button class="apply-btn" onclick="applyPromoCode()">${currentLang === 'ar' ? 'تطبيق' : 'Apply'}</button>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>${currentLang === 'ar' ? 'عدد القطع:' : 'Total Items:'}</span>
+                            <strong>${totalPieces}</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>${currentLang === 'ar' ? 'المجموع الفرعي:' : 'Subtotal:'}</span>
+                            <span>${subtotal} ${curr}</span>
+                        </div>
+                        ${discountPercent > 0 ? `
+                        <div class="summary-row">
+                            <span>${currentLang === 'ar' ? 'الخصم (10%):' : 'Discount (10%):'}</span>
+                            <span>-${discountAmount} ${curr}</span>
+                        </div>` : ''}
+
+                        <div class="summary-total">
+                            <span>${currentLang === 'ar' ? 'الإجمالي النهائي:' : 'Total:'}</span>
+                            <span>${finalTotal} ${curr}</span>
+                        </div>
+
+                        <div class="form-group" id="orderDetailsForm">
+                            <label class="form-label">${currentLang === 'ar' ? 'بيانات العنوان، موعد الاستلام، والدفع' : 'Address, Delivery Time & Payment'}</label>
+                            
+                            <div class="details-grid-2">
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'الاسم' : 'Name'}</div>
+                                    <input type="text" id="custName" class="checkout-input" placeholder="${currentLang === 'ar' ? 'الاسم بالكامل' : 'Full Name'}">
+                                </div>
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'رقم الهاتف' : 'Phone'}</div>
+                                    <input type="tel" id="custPhone" class="checkout-input" placeholder="${currentLang === 'ar' ? '01xxxxxxxxx' : 'Phone Number'}">
+                                </div>
+                            </div>
+
+                            <div class="details-grid-2">
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'المحافظة' : 'Governorate'}</div>
+                                    <select id="custGov" class="payment-select">
+                                        <option value="">${currentLang === 'ar' ? 'اختر المحافظة' : 'Select Governorate'}</option>
+                                        <option value="الجيزة">${currentLang === 'ar' ? 'الجيزة' : 'Giza'}</option>
+                                        <option value="القاهرة">${currentLang === 'ar' ? 'القاهرة' : 'Cairo'}</option>
+                                        <option value="الإسكندرية">${currentLang === 'ar' ? 'الإسكندرية' : 'Alexandria'}</option>
+                                        <option value="الدقهلية">${currentLang === 'ar' ? 'الدقهلية' : 'Dakahlia'}</option>
+                                        <option value="الشرقية">${currentLang === 'ar' ? 'الشرقية' : 'Sharqia'}</option>
+                                        <option value="الغربية">${currentLang === 'ar' ? 'الغربية' : 'Gharbia'}</option>
+                                        <option value="أخرى">${currentLang === 'ar' ? 'محافظة أخرى' : 'Other'}</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'الساعة المفضلة للاستلام' : 'Delivery Time'}</div>
+                                    <input type="time" id="deliveryTime" class="checkout-input">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="field-hint">${currentLang === 'ar' ? 'الشارع' : 'Street'}</div>
+                                <input type="text" id="custStreet" class="checkout-input" placeholder="${currentLang === 'ar' ? 'اكتب اسم الشارع' : 'Enter street name'}">
+                            </div>
+
+                            <div class="details-grid-3">
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'رقم العقار' : 'Building'}</div>
+                                    <input type="text" id="custBuilding" class="checkout-input" placeholder="${currentLang === 'ar' ? 'عمارة / منزل' : 'Building no.'}">
+                                </div>
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'الدور' : 'Floor'}</div>
+                                    <input type="text" id="custFloor" class="checkout-input" placeholder="${currentLang === 'ar' ? 'مثال: 3' : 'Floor no.'}">
+                                </div>
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'رقم الشقة' : 'Apartment'}</div>
+                                    <input type="text" id="custApt" class="checkout-input" placeholder="${currentLang === 'ar' ? 'مثال: 12' : 'Apt no.'}">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="field-hint">${currentLang === 'ar' ? 'طريقة الدفع' : 'Payment Method'}</div>
+                                <select id="paymentMethod" class="payment-select" onchange="handlePaymentMethodChange()">
+                                    <option value="COD">${currentLang === 'ar' ? 'الدفع عند الاستلام (كاش)' : 'Cash on Delivery'}</option>
+                                    <option value="VISA">${currentLang === 'ar' ? 'فيزا / بطاقة بنكية' : 'Visa / Bank Card'}</option>
+                                    <option value="WALLET">${currentLang === 'ar' ? 'فودافون كاش / انستا باي' : 'Vodafone Cash / InstaPay'}</option>
+                                </select>
+                            </div>
+
+                            <div id="visaDetailsPanel" class="payment-extra-panel">
+                                <div class="payment-panel-title">${currentLang === 'ar' ? 'بيانات بطاقة الفيزا' : 'Visa Card Details'}</div>
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'اسم حامل البطاقة' : 'Cardholder Name'}</div>
+                                    <input type="text" id="visaHolderName" class="checkout-input" placeholder="${currentLang === 'ar' ? 'الاسم المكتوب على البطاقة' : 'Name on card'}">
+                                </div>
+                                <div>
+                                    <div class="field-hint">${currentLang === 'ar' ? 'رقم البطاقة' : 'Card Number'}</div>
+                                    <input type="text" id="visaCardNumber" class="checkout-input" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+                                </div>
+                                <div class="details-grid-2">
+                                    <div>
+                                        <div class="field-hint">${currentLang === 'ar' ? 'تاريخ الانتهاء' : 'Expiry Date'}</div>
+                                        <input type="text" id="visaExpiry" class="checkout-input" maxlength="5" placeholder="MM/YY">
+                                    </div>
+                                    <div>
+                                        <div class="field-hint">CVV</div>
+                                        <input type="password" id="visaCvv" class="checkout-input" maxlength="4" placeholder="123">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="walletTransferPanel" class="payment-extra-panel">
+                                <div class="payment-panel-title">${currentLang === 'ar' ? 'إرفاق صورة تحويل (فودافون كاش / انستا باي)' : 'Upload Transfer Screenshot (Vodafone Cash / InstaPay)'}</div>
+                                <input type="file" id="transferReceiptInput" class="checkout-input" accept="image/*" onchange="handleTransferReceiptChange(event)">
+                                <div id="transferPreviewBox" class="transfer-preview-box">
+                                    <img id="transferPreviewImg" src="" alt="Receipt">
+                                    <span id="transferFileName" class="transfer-file-name"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button class="confirm-order-btn" onclick="submitConnectedOrder(${finalTotal}, ${totalPieces})">
+                                ${currentLang === 'ar' ? 'إتمام الطلب الآن' : 'Place Order Now'}
+                            </button>
+                            <button class="clear-cart-btn" onclick="clearEntireCart()">
+                                ${currentLang === 'ar' ? 'إلغاء وتفريغ السلة' : 'Cancel & Clear Cart'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            restoreCheckoutFormSnapshot(snap);
+        }
+
+        function submitConnectedOrder(total, pieces) {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const gov = document.getElementById("custGov").value.trim();
+            const street = document.getElementById("custStreet").value.trim();
+            const building = document.getElementById("custBuilding").value.trim();
+            const floor = document.getElementById("custFloor").value.trim();
+            const apt = document.getElementById("custApt").value.trim();
+            const deliveryTime = document.getElementById("deliveryTime").value || (currentLang === "ar" ? "أي وقت مناسب" : "Anytime");
+            const paymentCode = document.getElementById("paymentMethod").value;
+
+            if (!name || !gov || !street) {
+                showToast(currentLang === "ar" ? "يرجى إدخال الاسم والمحافظة والشارع" : "Please enter name, governorate, and street");
+                return;
+            }
+
+            let paymentLabel = currentLang === "ar" ? "الدفع عند الاستلام (كاش)" : "Cash on Delivery";
+            let paymentMeta = null;
+
+            if (paymentCode === "VISA") {
+                const holder = document.getElementById("visaHolderName").value.trim();
+                const cardNum = document.getElementById("visaCardNumber").value.replace(/\s+/g, "").trim();
+                const expiry = document.getElementById("visaExpiry").value.trim();
+                const cvv = document.getElementById("visaCvv").value.trim();
+
+                if (!holder || cardNum.length < 12 || !expiry || cvv.length < 3) {
+                    showToast(currentLang === "ar" ? "يرجى استكمال بيانات بطاقة الفيزا" : "Please complete your Visa card details");
+                    return;
+                }
+
+                const last4 = cardNum.slice(-4);
+                paymentLabel = currentLang === "ar" ? `فيزا (•••• ${last4})` : `Visa (•••• ${last4})`;
+                paymentMeta = { type: "VISA", holder, last4 };
+            } else if (paymentCode === "WALLET") {
+                if (!uploadedTransferData || !uploadedTransferData.name) {
+                    showToast(currentLang === "ar" ? "يرجى رفع صورة التحويل أولاً" : "Please upload the transfer screenshot first");
+                    return;
+                }
+
+                paymentLabel = currentLang === "ar"
+                    ? `فودافون كاش / انستا باي (${uploadedTransferData.name})`
+                    : `Wallet / InstaPay (${uploadedTransferData.name})`;
+                paymentMeta = { type: "WALLET", fileName: uploadedTransferData.name };
+            }
+
+            localStorage.setItem("savedCustomerProfile", JSON.stringify({
+                name,
+                phone,
+                gov,
+                street,
+                building,
+                floor,
+                apt
+            }));
+
+            const groupedItems = getGroupedCart();
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+            const orderId = "ZDK-" + Math.floor(1000 + Math.random() * 9000);
+
+            const newOrder = {
+                id: orderId,
+                name,
+                phone,
+                gov,
+                street,
+                building,
+                floor,
+                apt,
+                deliveryTime,
+                payment: paymentLabel,
+                paymentMeta,
+                total,
+                pieces,
+                items: groupedItems,
+                stageIndex: 0,
+                createdAt: new Date().toLocaleString(currentLang === "ar" ? "ar-EG" : "en-US")
+            };
+
+            orders.unshift(newOrder);
+            localStorage.setItem("storeOrders", JSON.stringify(orders));
+            localStorage.removeItem("shoppingCart");
+            discountPercent = 0;
+            uploadedTransferData = null;
+
+            playChaChingSound();
+            renderCart();
+            renderTrackedOrders();
+            updateBadges();
+
+            showCenterBanner(
+                currentLang === "ar" ? "ذوقك حلو" : "Your taste is great",
+                currentLang === "ar" ? `تم تسجيل طلبك رقم ${orderId}` : `Order ${orderId} confirmed`
+            );
+        }
+
+        function renderTrackedOrders() {
+            const listEl = document.getElementById("trackedOrdersList");
+            const badgeEl = document.getElementById("activeOrdersBadge");
+            const query = (document.getElementById("trackSearchInput").value || "").trim().toLowerCase();
+            const orders = JSON.parse(localStorage.getItem("storeOrders")) || [];
+
+            badgeEl.textContent = currentLang === "ar" ? `${orders.length} طلب` : `${orders.length} orders`;
+
+            const filtered = orders.filter(o =>
+                o.id.toLowerCase().includes(query) ||
+                (o.name && o.name.toLowerCase().includes(query)) ||
+                (o.gov && o.gov.toLowerCase().includes(query))
+            );
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p style="color: var(--muted-text); font-size: 13px;">${currentLang === "ar" ? "لا توجد طلبات مسجلة حالياً." : "No orders found."}</p>`;
+                return;
+            }
+
+            const stages = currentLang === "ar" ? orderStagesAr : orderStagesEn;
+            const curr = currentLang === "ar" ? "ج.م" : "EGP";
+
+            listEl.innerHTML = filtered.map(order => {
+                const addrParts = [
+                    order.gov,
+                    order.street,
+                    order.building ? (currentLang === "ar" ? `عقار ${order.building}` : `Bldg ${order.building}`) : "",
+                    order.floor ? (currentLang === "ar" ? `دور ${order.floor}` : `Floor ${order.floor}`) : "",
+                    order.apt ? (currentLang === "ar" ? `شقة ${order.apt}` : `Apt ${order.apt}`) : ""
+                ].filter(Boolean).join(" - ");
+
+                const itemsSummary = Array.isArray(order.items) && order.items.length > 0
+                    ? order.items.map(it => `${getLocalizedItemName(it)} (${currentLang === "ar" ? "مقاس" : "Size"} ${it.size || "L"} × ${it.qty})`).join(" | ")
+                    : "";
+
+                const stepsHTML = stages.map((st, idx) => `
+                    <div class="step-box ${idx <= order.stageIndex ? 'done' : ''}">${st}</div>
+                `).join("");
+
+                return `
+                    <div class="order-card-item">
+                        <div class="order-top-meta">
+                            <div class="order-top-right">
+                                <span class="order-id-badge">${order.id}</span>
+                                <span style="font-size: 13px; font-weight: 800;">${order.name} — ${order.total} ${curr} (${order.pieces})</span>
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button class="manage-order-btn" onclick="openManageOrderModal('${order.id}')">
+                                    ${currentLang === "ar" ? "تفاصيل / تعديل" : "Details / Edit"}
+                                </button>
+                                <button class="cancel-order-btn" onclick="openCancelOrderModal('${order.id}')">
+                                    ${currentLang === "ar" ? "إلغاء الطلب" : "Cancel Order"}
+                                </button>
+                            </div>
+                        </div>
+                        ${itemsSummary ? `<div class="order-items-line">${itemsSummary}</div>` : ""}
+                        <div class="order-address-line">
+                            <span>${addrParts}</span>
+                            <span>${currentLang === "ar" ? "موعد الاستلام:" : "Time:"} ${order.deliveryTime}</span>
+                            <span>${order.payment}</span>
+                        </div>
+                        <div class="steps-track">${stepsHTML}</div>
+                        <div class="admin-controls-row ${isAdminUnlocked ? 'active' : ''}">
+                            <button type="button" class="admin-action-btn" onclick="advanceOrderStage('${order.id}')">
+                                ${currentLang === "ar" ? "تقديم مرحلة الطلب" : "Next Stage"}
+                            </button>
+                            <button type="button" class="admin-delete-btn" onclick="adminDeleteOrder('${order.id}')">
+                                ${currentLang === "ar" ? "حذف نهائي (أدمن)" : "Delete (Admin)"}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateBadges() {
+            const cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            const favs = JSON.parse(localStorage.getItem("storeFavorites")) || [];
+            document.getElementById("cartCountBadge").textContent = cart.length;
+            document.getElementById("favCountBadge").textContent = favs.length;
+        }
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const btn = document.getElementById("themeToggle");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark-mode");
+                btn.textContent = currentLang === "ar" ? "الوضع الفاتح" : "Light Mode";
+            } else {
+                document.body.classList.remove("dark-mode");
+                btn.textContent = currentLang === "ar" ? "الوضع الليلي" : "Dark Mode";
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+            applyTheme();
+        }
+
+        function applyLanguage() {
+            if (currentLang === "en") {
+                document.getElementById("mainHtml").dir = "ltr";
+                document.getElementById("mainHtml").lang = "en";
+                document.getElementById("pageTitle").textContent = "Ala Zowak - Cart & Orders";
+                document.getElementById("logoText").textContent = "Ala Zowak";
+                document.getElementById("langToggle").textContent = "AR";
+                document.getElementById("cartHeading").textContent = "Shopping Cart";
+                document.getElementById("cartSmallSubNote").textContent = "Pick to your taste ... fill up the cart";
+                document.getElementById("continueShopBtn").textContent = "Continue Shopping";
+                document.getElementById("trackingHeading").textContent = "Orders & Delivery Tracking";
+                document.getElementById("vaultHeading").textContent = "Cancelled Orders Vault & Reasons (Admin)";
+                document.getElementById("trackSearchInput").placeholder = "Search by order ID (e.g. ZDK-1024), name, or governorate...";
+                document.getElementById("cancelModalTitle").textContent = "Why cancel the order?";
+                document.getElementById("cancelModalSubtitle").textContent = "Select a clothing-related reason first:";
+                document.getElementById("otherReasonLabel").textContent = "Other reason";
+                document.getElementById("customReasonInput").placeholder = "Write your reason here...";
+                document.getElementById("confirmCancelOrderBtn").textContent = "Confirm Cancellation";
+                document.getElementById("manageModalTitle").textContent = "Order Details & Edit";
+                document.getElementById("editNameLabel").textContent = "Name";
+                document.getElementById("editPhoneLabel").textContent = "Phone";
+                document.getElementById("editGovLabel").textContent = "Governorate";
+                document.getElementById("editStreetLabel").textContent = "Street";
+                document.getElementById("editBldgLabel").textContent = "Building";
+                document.getElementById("editFloorLabel").textContent = "Floor";
+                document.getElementById("editAptLabel").textContent = "Apartment";
+                document.getElementById("editTimeLabel").textContent = "Preferred Delivery Time";
+                document.getElementById("editPayLabel").textContent = "Payment Method";
+                document.getElementById("saveOrderEditsBtn").textContent = "Save Changes";
+                document.getElementById("navHome").textContent = "Home";
+                document.getElementById("navProducts").textContent = "Products";
+                document.getElementById("navFav").textContent = "Wishlist";
+                document.getElementById("navCart").textContent = "Cart";
+            } else {
+                document.getElementById("mainHtml").dir = "rtl";
+                document.getElementById("mainHtml").lang = "ar";
+                document.getElementById("pageTitle").textContent = "عَلَى ذَوْقِـكَ - السلة والطلبات";
+                document.getElementById("logoText").textContent = "عَلَى ذَوْقِـكَ";
+                document.getElementById("langToggle").textContent = "EN";
+                document.getElementById("cartHeading").textContent = "سلة المشتريات";
+                document.getElementById("cartSmallSubNote").textContent = "نَقِّـي يَلَّا عَلَى ذَوْقِـكَ ... امْلِي السَّلَّـة";
+                document.getElementById("continueShopBtn").textContent = "متابعة التسوق";
+                document.getElementById("trackingHeading").textContent = "الطلبات ومتابعة التوصيل";
+                document.getElementById("vaultHeading").textContent = "خزنة الطلبات الملغاة وأسبابها (أدمن)";
+                document.getElementById("trackSearchInput").placeholder = "ابحث برقم الطلب (مثال: ZDK-1024) أو اسم العميل أو المحافظة...";
+                document.getElementById("cancelModalTitle").textContent = "هتلغي الطلب ليه؟";
+                document.getElementById("cancelModalSubtitle").textContent = "لازم تختار سبب يخص اللبس أو القطعة الأول:";
+                document.getElementById("otherReasonLabel").textContent = "سبب آخر";
+                document.getElementById("customReasonInput").placeholder = "اكتب سبب الإلغاء هنا...";
+                document.getElementById("confirmCancelOrderBtn").textContent = "تأكيد إلغاء الطلب";
+                document.getElementById("manageModalTitle").textContent = "تفاصيل وتعديل الطلب";
+                document.getElementById("editNameLabel").textContent = "الاسم";
+                document.getElementById("editPhoneLabel").textContent = "رقم الهاتف";
+                document.getElementById("editGovLabel").textContent = "المحافظة";
+                document.getElementById("editStreetLabel").textContent = "الشارع";
+                document.getElementById("editBldgLabel").textContent = "رقم العقار";
+                document.getElementById("editFloorLabel").textContent = "الدور";
+                document.getElementById("editAptLabel").textContent = "رقم الشقة";
+                document.getElementById("editTimeLabel").textContent = "الساعة المفضلة للاستلام";
+                document.getElementById("editPayLabel").textContent = "طريقة الدفع";
+                document.getElementById("saveOrderEditsBtn").textContent = "حفظ التعديلات";
+                document.getElementById("navHome").textContent = "الرئيسية";
+                document.getElementById("navProducts").textContent = "المنتجات";
+                document.getElementById("navFav").textContent = "المفضلة";
+                document.getElementById("navCart").textContent = "السلة";
+            }
+        }
+
+        function toggleLanguage() {
+            const snap = captureCheckoutFormSnapshot();
+            currentLang = currentLang === "ar" ? "en" : "ar";
+            localStorage.setItem("siteLang", currentLang);
+            applyLanguage();
+            applyTheme();
+            updateAdminUI();
+            renderCart(snap);
+            renderTrackedOrders();
+        }
+
+        applyLanguage();
+        applyTheme();
+        updateAdminUI();
+        renderCart();
+        renderTrackedOrders();
+        updateBadges();
+    </script>
+</body>
+</html>

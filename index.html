@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">عَلَى ذَوْقِـكَ - الرئيسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const savedLang = localStorage.getItem("siteLang") || "ar";
+            const htmlEl = document.documentElement;
+            htmlEl.lang = savedLang === "en" ? "en" : "ar";
+            htmlEl.dir = savedLang === "en" ? "ltr" : "rtl";
+            if (savedTheme === "dark") {
+                htmlEl.classList.add("dark-pre");
+            }
+        })();
+    </script>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --muted-text: #555555;
+            --card-bg: #f9f9f9;
+            --border-color: #e2e2e2;
+            --btn-bg: #000000;
+            --btn-text: #ffffff;
+            --btn-hover: #222222;
+            --nav-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        html.dark-pre,
+        body.dark-mode {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --muted-text: #aaaaaa;
+            --card-bg: #111111;
+            --border-color: #2c2c2c;
+            --btn-bg: #ffffff;
+            --btn-text: #000000;
+            --btn-hover: #e0e0e0;
+            --nav-bg: rgba(0, 0, 0, 0.96);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            min-height: 100vh;
+            padding-bottom: 105px;
+        }
+
+        header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border-color: var(--btn-bg);
+        }
+
+        .auth-gate {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .auth-gate.hidden {
+            display: none;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 430px;
+            background: var(--card-bg);
+            border: 2px solid var(--text-color);
+            border-radius: 18px;
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .auth-header {
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .auth-header p {
+            font-size: 13px;
+            color: var(--muted-text);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1.5px solid var(--text-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .auth-tab-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: none;
+            padding: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-tab-btn.active {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field-group label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .field-group input {
+            padding: 11px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+        }
+
+        .field-group input:focus {
+            border-color: var(--text-color);
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrap input {
+            padding-inline-end: 66px;
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            inset-inline-end: 8px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .toggle-pass-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+        }
+
+        .primary-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.18s ease, background-color 0.2s ease;
+        }
+
+        .primary-btn:hover {
+            background: var(--btn-hover);
+            transform: translateY(-1px);
+        }
+
+        .auth-error {
+            font-size: 12px;
+            font-weight: 700;
+            color: #d93025;
+            min-height: 18px;
+            text-align: center;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .home-content {
+            display: none;
+            max-width: 1080px;
+            margin: 30px auto;
+            padding: 0 20px;
+            animation: fadeSlideUp 0.35s ease;
+        }
+
+        .home-content.active {
+            display: block;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--text-color);
+            border-radius: 20px;
+            padding: 36px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-badge {
+            border: 1px solid var(--text-color);
+            padding: 4px 16px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .hero-word-top {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-color);
+        }
+
+        .hero-word-main {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-color);
+        }
+
+        .brand-slogan-pill {
+            margin-top: 4px;
+            padding: 6px 18px;
+            border-radius: 99px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .hero-caption {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted-text);
+            margin-top: 2px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1.5px solid var(--text-color);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            transform: translateY(-1px);
+        }
+
+        .favorites-block {
+            margin-top: 32px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .favorites-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .favorites-block-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .fav-count-pill {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .fav-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .fav-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .fav-img-wrap {
+            height: 175px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .fav-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .fav-card-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .fav-title-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .fav-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .fav-price {
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .fav-size-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted-text);
+        }
+
+        .fav-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .small-cart-btn {
+            flex-grow: 1;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .small-remove-btn {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            width: 34px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .empty-fav-box {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--muted-text);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quick-cart-runner {
+            position: fixed;
+            bottom: 74px;
+            left: 0;
+            right: 0;
+            height: 36px;
+            pointer-events: none;
+            z-index: 1500;
+            overflow: hidden;
+        }
+
+        .supermarket-cart-icon {
+            position: absolute;
+            bottom: 2px;
+            left: -56px;
+            width: 38px;
+            height: 30px;
+            color: var(--text-color);
+            background: var(--bg-color);
+            border: 1.5px solid var(--text-color);
+            border-radius: 8px;
+            padding: 3px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        @keyframes fastCartDash {
+            0% {
+                left: -50px;
+                opacity: 1;
+                transform: translateY(0);
+            }
+            45% {
+                opacity: 1;
+                transform: translateY(-2px);
+            }
+            100% {
+                left: calc(100% + 50px);
+                opacity: 0;
+                transform: translateY(0);
+            }
+        }
+
+        .supermarket-cart-icon.dash {
+            animation: fastCartDash 0.65s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border-color);
+            display: none;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .bottom-nav.active {
+            display: flex;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--muted-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--text-color);
+        }
+
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-size: 10px;
+            padding: 1px 5px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quick-cart-runner" aria-hidden="true">
+        <div id="supermarketCartDash" class="supermarket-cart-icon">
+            <svg width="24" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="20" r="1.5"/>
+                <circle cx="18" cy="20" r="1.5"/>
+                <path d="M2 3h3l2.4 11.5a2 2 0 0 0 2 1.5h9.2a2 2 0 0 0 1.9-1.4L22 7H6"/>
+            </svg>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand-logo" id="logoText">عَلَى ذَوْقِـكَ</div>
+        <div class="top-controls">
+            <button class="icon-btn" id="logoutHeaderBtn" onclick="logoutUser()" style="display: none;">تسجيل الخروج</button>
+            <button class="icon-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+            <button class="icon-btn" id="themeToggle" onclick="toggleTheme()">الوضع الليلي</button>
+        </div>
+    </header>
+
+    <main id="authGate" class="auth-gate">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1 id="authMainTitle">أهلاً بيك في عَلَى ذَوْقِـكَ</h1>
+                <p id="authSubTitle">سجّل دخولك عشان تقدر تشوف المنتجات وتطلب براحتك</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="tabRegisterBtn" onclick="switchAuthMode('register')">حساب جديد</button>
+                <button type="button" class="auth-tab-btn" id="tabLoginBtn" onclick="switchAuthMode('login')">عندي حساب</button>
+            </div>
+
+            <form id="registerForm" class="auth-form active" onsubmit="handleRegister(event)">
+                <div class="field-group">
+                    <label for="regName" id="lblRegName">الاسم</label>
+                    <input type="text" id="regName" required placeholder="اكتب اسمك">
+                </div>
+                <div class="field-group">
+                    <label for="regEmail" id="lblRegEmail">البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" required placeholder="example@email.com">
+                </div>
+                <div class="field-group">
+                    <label for="regPass" id="lblRegPass">كلمة المرور (الباسورد)</label>
+                    <div class="password-wrap">
+                        <input type="password" id="regPass" required minlength="4" placeholder="••••••••">
+                        <button type="button" class="toggle-pass-btn" id="toggleRegPassBtn" onclick="togglePasswordVisibility('regPass', 'toggleRegPassBtn')">إظهار</button>
+                    </div>
+                </div>
+                <div class="auth-error" id="regError"></div>
+                <button type="submit" class="primary-btn" id="btnRegisterSubmit">إنشاء الحساب والدخول</button>
+            </form>
+
+            <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="field-group">
+                    <label for="loginName" id="lblLoginName">الاسم</label>
+                    <input type="text" id="loginName" required placeholder="اكتب اسمك المسجل">
+                </div>
+                <div class="field-group">
+                    <label for="loginPass" id="lblLoginPass">كلمة المرور (الباسورد)</label>
+                    <div class="password-wrap">
+                        <input type="password" id="loginPass" required placeholder="••••••••">
+                        <button type="button" class="toggle-pass-btn" id="toggleLoginPassBtn" onclick="togglePasswordVisibility('loginPass', 'toggleLoginPassBtn')">إظهار</button>
+                    </div>
+                </div>
+                <div class="auth-error" id="loginError"></div>
+                <button type="submit" class="primary-btn" id="btnLoginSubmit">تسجيل الدخول</button>
+            </form>
+        </div>
+    </main>
+
+    <main id="homeContent" class="home-content">
+        <section class="hero-card">
+            <span class="welcome-badge" id="welcomeUserBadge">أهلاً بيك</span>
+            <div class="hero-word-top" id="heroTopWord">نَقِّـي</div>
+            <h1 class="hero-word-main" id="heroMainWord">عَلَى ذَوْقِـكَ</h1>
+            <div class="brand-slogan-pill" id="brandSloganPill">قطع مختارة مخصوص ليك</div>
+            <p class="hero-caption" id="heroCaption">نَقِّـي كُلَّ قِطْعَةٍ عَلَى ذَوْقِـكَ</p>
+            <div class="hero-actions">
+                <a href="products.html" class="primary-btn" id="heroShopBtn">تصفح المنتجات</a>
+                <a href="cart.html" class="secondary-btn" id="heroCartBtn">اذهب للسلة</a>
+            </div>
+        </section>
+
+        <section class="favorites-block" id="homeFavoritesSection">
+            <div class="favorites-block-header">
+                <h2 id="homeFavHeading">المفضلة</h2>
+                <span class="fav-count-pill" id="homeFavCount">0</span>
+            </div>
+            <div class="favorites-grid" id="homeFavoritesGrid"></div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="index.html" class="nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span id="navHome">الرئيسية</span>
+        </a>
+        <a href="products.html" class="nav-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span id="navProducts">المنتجات</span>
+        </a>
+        <a href="products.html#favoritesSection" class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="nav-badge" id="favCountBadge">0</span>
+            <span id="navFav">المفضلة</span>
+        </a>
+        <a href="cart.html" class="nav-item">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="nav-badge" id="cartCountBadge">0</span>
+            <span id="navCart">السلة</span>
+        </a>
+    </nav>
+
+    <script>
+        let currentLang = localStorage.getItem("siteLang") || "ar";
+
+        const localizedNamesById = {
+            1: { ar: "جاكيت أوكلي FGL بوا", en: "Oakley FGL BOA Jacket" },
+            2: { ar: "هودي فانتوم بسحاب", en: "Phantom Zipper Hoodie" },
+            3: { ar: "هودي فانتوم فرو أسود", en: "Fur Phantom Hoodie Black" },
+            4: { ar: "بنطلون ذا أصلي سيريس باجي جينز", en: "THE ASILI SERIOUS BAGGY JEANS" },
+            5: { ar: "بنطلون ذا أصلي مايتي باجي جينز", en: "THE ASILI MIGHTY BAGGY JEANS" },
+            6: { ar: "فينيكس كامو بسحاب", en: "FENIX CAMO ZIPPER" },
+            7: { ar: "طقم أوتلاين", en: "OUTLINE SET" },
+            8: { ar: "طقم دراجون", en: "Dragon Set" }
+        };
+
+        function getLocalizedItemName(item) {
+            if (item && item.id && localizedNamesById[item.id]) {
+                return localizedNamesById[item.id][currentLang] || item.nameAr || item.nameEn || "";
+            }
+            return currentLang === "ar" ? (item.nameAr || item.nameEn || "") : (item.nameEn || item.nameAr || "");
+        }
+
+        function triggerFastCartDash() {
+            const cartIcon = document.getElementById("supermarketCartDash");
+            if (!cartIcon) return;
+            cartIcon.classList.remove("dash");
+            void cartIcon.offsetWidth;
+            cartIcon.classList.add("dash");
+        }
+
+        function togglePasswordVisibility(inputId, btnId) {
+            const input = document.getElementById(inputId);
+            const btn = document.getElementById(btnId);
+            if (!input || !btn) return;
+
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+
+            if (currentLang === "ar") {
+                btn.textContent = isHidden ? "إخفاء" : "إظهار";
+            } else {
+                btn.textContent = isHidden ? "Hide" : "Show";
+            }
+        }
+
+        function switchAuthMode(mode) {
+            document.getElementById("regError").textContent = "";
+            document.getElementById("loginError").textContent = "";
+
+            const isRegister = mode === "register";
+            document.getElementById("tabRegisterBtn").classList.toggle("active", isRegister);
+            document.getElementById("tabLoginBtn").classList.toggle("active", !isRegister);
+            document.getElementById("registerForm").classList.toggle("active", isRegister);
+            document.getElementById("loginForm").classList.toggle("active", !isRegister);
+        }
+
+        function getUsersList() {
+            return JSON.parse(localStorage.getItem("storeUsers")) || [];
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPass").value;
+            const errBox = document.getElementById("regError");
+
+            if (!name || !email || !password) return;
+
+            const users = getUsersList();
+            const nameExists = users.some(u => u.name.toLowerCase() === name.toLowerCase());
+            if (nameExists) {
+                errBox.textContent = currentLang === "ar"
+                    ? "الاسم ده متسجل قبل كده، جرب اسم تاني أو ادخل من تبويب (عندي حساب)."
+                    : "This name is already registered. Try another name or log in.";
+                return;
+            }
+
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem("storeUsers", JSON.stringify(users));
+            localStorage.setItem("currentUser", JSON.stringify({ name: newUser.name, email: newUser.email }));
+
+            renderAuthState();
+            renderHomeFavorites();
+            updateBadges();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const name = document.getElementById("loginName").value.trim();
+            const password = document.getElementById("loginPass").value;
+            const errBox = document.getElementById("loginError");
+
+            const users = getUsersList();
+            const matchedUser = users.find(
+                u => u.name.toLowerCase() === name.toLowerCase() && u.password === password
+            );
+
+            if (!matchedUser) {
+                errBox.textContent = currentLang === "ar"
+                    ? "الاسم أو كلمة المرور غير صحيحة."
+                    : "Invalid name or password.";
+                return;
+            }
+
+            localStorage.setItem("currentUser", JSON.stringify({ name: matchedUser.name, email: matchedUser.email }));
+            renderAuthState();
+            renderHomeFavorites();
+            updateBadges();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem("currentUser");
+            renderAuthState();
+        }
+
+        function renderAuthState() {
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const authGate = document.getElementById("authGate");
+            const homeContent = document.getElementById("homeContent");
+            const bottomNav = document.getElementById("bottomNav");
+            const logoutBtn = document.getElementById("logoutHeaderBtn");
+
+            if (currentUser && currentUser.name) {
+                authGate.classList.add("hidden");
+                homeContent.classList.add("active");
+                bottomNav.classList.add("active");
+                logoutBtn.style.display = "inline-block";
+
+                document.getElementById("welcomeUserBadge").textContent = currentLang === "ar"
+                    ? `أهلاً بيك يا ${currentUser.name}`
+                    : `Welcome, ${currentUser.name}`;
+            } else {
+                authGate.classList.remove("hidden");
+                homeContent.classList.remove("active");
+                bottomNav.classList.remove("active");
+                logoutBtn.style.display = "none";
+            }
+        }
+
+        function renderHomeFavorites() {
+            const grid = document.getElementById("homeFavoritesGrid");
+            const countEl = document.getElementById("homeFavCount");
+            const favorites = JSON.parse(localStorage.getItem("storeFavorites")) || [];
+            const curr = currentLang === "ar" ? "ج.م" : "EGP";
+
+            countEl.textContent = currentLang === "ar"
+                ? `${favorites.length} قطع`
+                : `${favorites.length} items`;
+
+            if (favorites.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-fav-box" style="grid-column: 1 / -1;">
+                        <span>${currentLang === "ar" ? "قائمة المفضلة فاضية حالياً." : "Your wishlist is currently empty."}</span>
+                        <a href="products.html" class="secondary-btn">${currentLang === "ar" ? "اختار قطع للمفضلة" : "Browse Products"}</a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = favorites.map(item => {
+                const title = getLocalizedItemName(item);
+                const itemSize = item.size || "L";
+                const imgSrc = (Array.isArray(item.images) && item.images[0]) ? item.images[0] : "images/oakley-fgl-boa-1.jpg";
+                return `
+                    <div class="fav-card">
+                        <div class="fav-img-wrap">
+                            <img src="${imgSrc}" alt="${title}">
+                        </div>
+                        <div class="fav-card-body">
+                            <div class="fav-title-price">
+                                <span class="fav-title">${title}</span>
+                                <span class="fav-price">${item.price} ${curr}</span>
+                            </div>
+                            <span class="fav-size-tag">${currentLang === "ar" ? "المقاس:" : "Size:"} ${itemSize}</span>
+                            <div class="fav-actions">
+                                <button class="small-cart-btn" onclick="addFavToCart(${item.id}, '${itemSize}')">
+                                    ${currentLang === "ar" ? "أضف للسلة" : "Add to Cart"}
+                                </button>
+                                <button class="small-remove-btn" onclick="removeFromHomeFavorites(${item.id}, '${itemSize}')" title="${currentLang === "ar" ? "حذف من المفضلة" : "Remove"}">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function removeFromHomeFavorites(productId, size = "L") {
+            let favorites = JSON.parse(localStorage.getItem("storeFavorites")) || [];
+            favorites = favorites.filter(f => !(f.id === productId && (f.size || "L") === size));
+            localStorage.setItem("storeFavorites", JSON.stringify(favorites));
+            renderHomeFavorites();
+            updateBadges();
+        }
+
+        function addFavToCart(productId, size = "L") {
+            const favorites = JSON.parse(localStorage.getItem("storeFavorites")) || [];
+            const item = favorites.find(f => f.id === productId && (f.size || "L") === size) || favorites.find(f => f.id === productId);
+            if (!item) return;
+
+            let cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            cart.push({
+                id: item.id,
+                size: item.size || size,
+                name: getLocalizedItemName(item),
+                price: item.price
+            });
+            localStorage.setItem("shoppingCart", JSON.stringify(cart));
+            updateBadges();
+            triggerFastCartDash();
+        }
+
+        function updateBadges() {
+            const cart = JSON.parse(localStorage.getItem("shoppingCart")) || [];
+            const favs = JSON.parse(localStorage.getItem("storeFavorites")) || [];
+            document.getElementById("cartCountBadge").textContent = cart.length;
+            document.getElementById("favCountBadge").textContent = favs.length;
+        }
+
+        function applyTheme() {
+            const savedTheme = localStorage.getItem("siteTheme") || "light";
+            const btn = document.getElementById("themeToggle");
+            if (savedTheme === "dark") {
+                document.documentElement.classList.add("dark-pre");
+                document.body.classList.add("dark-mode");
+                btn.textContent = currentLang === "ar" ? "الوضع الفاتح" : "Light Mode";
+            } else {
+                document.documentElement.classList.remove("dark-pre");
+                document.body.classList.remove("dark-mode");
+                btn.textContent = currentLang === "ar" ? "الوضع الليلي" : "Dark Mode";
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle("dark-mode");
+            localStorage.setItem("siteTheme", isDark ? "dark" : "light");
+            applyTheme();
+        }
+
+        function applyLanguage() {
+            if (currentLang === "en") {
+                document.getElementById("mainHtml").dir = "ltr";
+                document.getElementById("mainHtml").lang = "en";
+                document.getElementById("pageTitle").textContent = "Ala Zowak - Home";
+                document.getElementById("logoText").textContent = "Ala Zowak";
+                document.getElementById("langToggle").textContent = "AR";
+                document.getElementById("logoutHeaderBtn").textContent = "Logout";
+
+                document.getElementById("authMainTitle").textContent = "Welcome to Ala Zowak";
+                document.getElementById("authSubTitle").textContent = "Sign in to explore products and place orders";
+                document.getElementById("tabRegisterBtn").textContent = "New Account";
+                document.getElementById("tabLoginBtn").textContent = "I Have an Account";
+                document.getElementById("lblRegName").textContent = "Name";
+                document.getElementById("regName").placeholder = "Enter your name";
+                document.getElementById("lblRegEmail").textContent = "Email";
+                document.getElementById("lblRegPass").textContent = "Password";
+                document.getElementById("toggleRegPassBtn").textContent = document.getElementById("regPass").type === "text" ? "Hide" : "Show";
+                document.getElementById("btnRegisterSubmit").textContent = "Create Account & Enter";
+                document.getElementById("lblLoginName").textContent = "Name";
+                document.getElementById("loginName").placeholder = "Enter your registered name";
+                document.getElementById("lblLoginPass").textContent = "Password";
+                document.getElementById("toggleLoginPassBtn").textContent = document.getElementById("loginPass").type === "text" ? "Hide" : "Show";
+                document.getElementById("btnLoginSubmit").textContent = "Sign In";
+
+                document.getElementById("heroTopWord").textContent = "PICK";
+                document.getElementById("heroMainWord").textContent = "TO YOUR TASTE";
+                document.getElementById("brandSloganPill").textContent = "Handpicked pieces especially for you";
+                document.getElementById("heroCaption").textContent = "PICK EVERY PIECE TO YOUR TASTE";
+                document.getElementById("heroShopBtn").textContent = "Browse Products";
+                document.getElementById("heroCartBtn").textContent = "Go to Cart";
+
+                document.getElementById("homeFavHeading").textContent = "Wishlist";
+                document.getElementById("navProducts").textContent = "Products";
+                document.getElementById("navHome").textContent = "Home";
+                document.getElementById("navFav").textContent = "Wishlist";
+                document.getElementById("navCart").textContent = "Cart";
+            } else {
+                document.getElementById("mainHtml").dir = "rtl";
+                document.getElementById("mainHtml").lang = "ar";
+                document.getElementById("pageTitle").textContent = "عَلَى ذَوْقِـكَ - الرئيسية";
+                document.getElementById("logoText").textContent = "عَلَى ذَوْقِـكَ";
+                document.getElementById("langToggle").textContent = "EN";
+                document.getElementById("logoutHeaderBtn").textContent = "تسجيل الخروج";
+
+                document.getElementById("authMainTitle").textContent = "أهلاً بيك في عَلَى ذَوْقِـكَ";
+                document.getElementById("authSubTitle").textContent = "سجّل دخولك عشان تقدر تشوف المنتجات وتطلب براحتك";
+                document.getElementById("tabRegisterBtn").textContent = "حساب جديد";
+                document.getElementById("tabLoginBtn").textContent = "عندي حساب";
+                document.getElementById("lblRegName").textContent = "الاسم";
+                document.getElementById("regName").placeholder = "اكتب اسمك";
+                document.getElementById("lblRegEmail").textContent = "البريد الإلكتروني";
+                document.getElementById("lblRegPass").textContent = "كلمة المرور (الباسورد)";
+                document.getElementById("toggleRegPassBtn").textContent = document.getElementById("regPass").type === "text" ? "إخفاء" : "إظهار";
+                document.getElementById("btnRegisterSubmit").textContent = "إنشاء الحساب والدخول";
+                document.getElementById("lblLoginName").textContent = "الاسم";
+                document.getElementById("loginName").placeholder = "اكتب اسمك المسجل";
+                document.getElementById("lblLoginPass").textContent = "كلمة المرور (الباسورد)";
+                document.getElementById("toggleLoginPassBtn").textContent = document.getElementById("loginPass").type === "text" ? "إخفاء" : "إظهار";
+                document.getElementById("btnLoginSubmit").textContent = "تسجيل الدخول";
+
+                document.getElementById("heroTopWord").textContent = "نَقِّـي";
+                document.getElementById("heroMainWord").textContent = "عَلَى ذَوْقِـكَ";
+                document.getElementById("brandSloganPill").textContent = "قطع مختارة مخصوص ليك";
+                document.getElementById("heroCaption").textContent = "نَقِّـي كُلَّ قِطْعَةٍ عَلَى ذَوْقِـكَ";
+                document.getElementById("heroShopBtn").textContent = "تصفح المنتجات";
+                document.getElementById("heroCartBtn").textContent = "اذهب للسلة";
+
+                document.getElementById("homeFavHeading").textContent = "المفضلة";
+                document.getElementById("navProducts").textContent = "المنتجات";
+                document.getElementById("navHome").textContent = "الرئيسية";
+                document.getElementById("navFav").textContent = "المفضلة";
+                document.getElementById("navCart").textContent = "السلة";
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === "ar" ? "en" : "ar";
+            localStorage.setItem("siteLang", currentLang);
+            applyLanguage();
+            applyTheme();
+            renderAuthState();
+            renderHomeFavorites();
+            updateBadges();
+        }
+
+        applyLanguage();
+        applyTheme();
+        renderAuthState();
+        renderHomeFavorites();
+        updateBadges();
+    </script>
+</body>
+</html>
